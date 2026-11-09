@@ -4,7 +4,7 @@ date: 2026-10-08
 description: "Entenda o papel da NBR 12722, como o laudo pericial previne disputas judiciais e qual o passo a passo da vistoria preventiva antes de escavações e fundações."
 layout: layout-post.html
 tags: blog
-thumb: "/assets/images/vistoria-cautelar-vizinhanca.webp"
+thumb: "/assets/images/post-blog-image/vistoria-cautelar-vizinhanca.webp"
 ---
 
 O início de uma nova obra de infraestrutura ou edificação gera grandes expectativas, mas também traz insegurança para quem está no entorno. Construtoras e proprietários temem ações judiciais por danos alegados por terceiros, enquanto os vizinhos temem o surgimento de trincas, recalques e desvalorização dos seus imóveis causados pela movimentação de solo e bate-estacas.
