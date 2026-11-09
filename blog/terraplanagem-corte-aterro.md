@@ -4,7 +4,7 @@ date: 2026-10-15
 description: "Aprenda a aplicar o balanço de massas, prever custos com transporte de terra e utilizar a topografia de precisão para não estourar o orçamento da sua obra."
 layout: layout-post.html
 tags: blog
-thumb: "/assets/images/post-blog-image/terraplenagem-corte-aterro.webp"
+thumb: "/assets/images/post-blog-image/terraplanagem-corte-aterro.webp"
 ---
 
 A etapa de terraplenagem é o verdadeiro ponto de partida de qualquer obra, mas também é a fase que mais surpreende negativamente o bolso de quem adquire um lote. Desníveis sutis a olho nu escondem volumes colossais de solo que precisam ser escavados, transportados ou compactados.
