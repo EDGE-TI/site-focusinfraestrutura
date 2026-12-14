@@ -6,7 +6,7 @@
     left: 0;
     width: 100%;
     /* Alterado de #2a0f0f para RGBA com 85% de opacidade */
-    background-color: rgb(42, 15, 15); 
+    background-color: rgb(87, 19, 19); 
     
     /* 🔥 O TRUQUE MODERNO: Cria um efeito de desfoque de vidro profissional no fundo */
     backdrop-filter: blur(10px);
@@ -174,7 +174,7 @@
         top: 100%;
         left: 0;
         width: 100%;
-        background-color: #2a0f0f;
+        background-color: #6b2323;
         flex-direction: column;
         gap: 0;
         text-align: center;
@@ -185,7 +185,7 @@
     }
 
     .menu-item {
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #301717;
         width: 100%;
     }
 

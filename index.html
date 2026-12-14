@@ -10,14 +10,15 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            
         }
 
         body {
+             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f9f4f4;
             color: #333;
+    
         }
-        /* --- SEÇÃO HERO MODERNA & PREMIUM --- */
 /* --- SEÇÃO HERO MODERNA EM TELA CHEIA (100% VH) --- */
 .hero-section {
     position: relative;
@@ -42,7 +43,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(42, 15, 15, 0.85); 
+    background: rgba(52, 2, 2, 0.73); 
     z-index: 1;
 }
 
@@ -251,13 +252,13 @@
 
 .tab-content h2 {
     font-size: 28px;
-    color: #0f172a;
+    color: #2a0f0f;
     margin-bottom: 15px;
 }
 
 .tab-content p {
     font-size: 16px;
-    color: #141618;
+    color: #181414;
     line-height: 1.7;
 }
 
@@ -495,7 +496,7 @@
 
 .areas-header p {
     font-size: 16px;
-    color: #64748b;
+    color: #8b6464;
     line-height: 1.6;
 }
 
@@ -556,7 +557,7 @@
     background-color: #ffffff;
     border-color: transparent;
     transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 15px 30px rgba(42, 15, 15, 0.08);
 }
 
 .area-card:hover .area-icon {
@@ -622,7 +623,7 @@
 .spec-icon-wrapper {
     width: 55px;
     height: 55px;
-    background-color: rgba(235, 37, 37, 0.1); /* Fundo azul bem clarinho */
+    background-color: rgba(235, 37, 37, 0.1); 
     color: #eb2525; /* Ícone Azul */
     border-radius: 10px;
     display: flex;
@@ -641,7 +642,7 @@
 .spec-card h3 {
     font-size: 18px;
     font-weight: 700;
-    color: #0f172a;
+    color: #2a0f0f;
     margin-bottom: 12px;
 }
 
@@ -711,7 +712,7 @@
 .portfolio-header h2 {
     font-size: 36px;
     font-weight: 800;
-    color: #0f172a;
+    color: #2a0f0f;
     margin-bottom: 15px;
 }
 
@@ -938,7 +939,7 @@
     width: 100%;
     height: 100%;
     /* Mistura de preto com um tom bem fechado de vermelho escuro/grafite */
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(40, 0, 10, 0.9));
+    background: linear-gradient(135deg, rgba(42, 15, 15, 0.85), rgba(40, 0, 10, 0.9));
     z-index: 1;
 }
 
@@ -1058,6 +1059,130 @@
         font-size: 16px;
         width: 100%; /* Botão ocupa a largura total no mobile para facilitar o clique com o polegar */
     }
+}
+/* ==========================================================================
+   SEÇÃO DE SERVIÇOS — HOME
+   ========================================================================== */
+
+.home-srv-section,
+.home-srv-section * {
+  box-sizing: border-box;
+}
+
+.home-srv-section {
+  width: 100%;
+  padding: 4.5rem 0;
+  background-color: #f5f7fa;
+}
+
+.home-srv-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.home-srv-header {
+  max-width: 720px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.home-srv-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-color, #9b1d34);
+}
+
+.home-srv-header h2 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  line-height: 1.2;
+  color: var(--primary-color, #460d0d);
+  overflow-wrap: break-word;
+}
+
+.home-srv-header p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #684a4a;
+}
+
+.home-srv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.home-srv-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #f0e2e2;
+  border-top: 3px solid var(--primary-color, #460d0d);
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
+}
+
+.home-srv-card:hover,
+.home-srv-card:focus-visible {
+  transform: translateY(-4px);
+  border-top-color: var(--accent-color, #9b1d34);
+  box-shadow: 0 10px 24px rgba(70, 13, 13, 0.1);
+  outline: none;
+}
+
+.home-srv-card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  color: var(--primary-color, #460d0d);
+  overflow-wrap: break-word;
+}
+
+.home-srv-card p {
+  margin: 0 0 1.25rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #684a4a;
+  flex-grow: 1;
+}
+
+.home-srv-link {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-color, #9b1d34);
+}
+
+.home-srv-footer {
+  margin-top: 2.75rem;
+  text-align: center;
+}
+
+.home-srv-cta {
+  display: inline-block;
+  padding: 0.95rem 2rem;
+  background-color: var(--accent-color, #9b1d34);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.home-srv-cta:hover,
+.home-srv-cta:focus-visible {
+  background-color: var(--primary-color, #460d0d);
+  transform: translateY(-2px);
 }
     </style>
 
@@ -1297,6 +1422,123 @@
         </div>
     </div>
 </section>
+
+<!-- SEÇÃO DE SERVIÇOS -->
+<section id="servicos" class="home-srv-section" aria-labelledby="home-srv-title">
+  <div class="home-srv-container">
+    <header class="home-srv-header">
+      <span class="home-srv-eyebrow">Nossas Especialidades</span>
+      <h2 id="home-srv-title">Soluções Completas em Engenharia e Infraestrutura Pesada</h2>
+      <p>
+        Atuação integrada do planejamento à entrega final, com gestão certificada
+        ISO 9001, ISO 14001, ISO 45001 e PBQP-H.
+      </p>
+    </header>
+
+    <div class="home-srv-grid">
+      <a href="/servicos/terraplenagem/" class="home-srv-card">
+        <h3>Terraplenagem</h3>
+        <p>Corte, aterro, compactação controlada, regularização de platôs e preparação de subleitos.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+
+      <a href="/servicos/pavimentacao/" class="home-srv-card">
+        <h3>Pavimentação</h3>
+        <p>Asfalto em CBUQ para pátios industriais, terminais, rodovias, recapeamento e tapa-buracos.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+
+      <a href="/servicos/construcao-civil/" class="home-srv-card">
+        <h3>Construção Civil</h3>
+        <p>Estruturas de concreto armado, galpões, obras industriais pesadas e concretagens de grande porte.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+
+      <a href="/servicos/fundacoes/" class="home-srv-card">
+        <h3>Fundações</h3>
+        <p>Estaca hélice contínua monitorada, estacas escavadas, blocos de coroamento, sapatas e radier.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+
+      <a href="/servicos/fundacoes-subestacoes/" class="home-srv-card">
+        <h3>Fundações de Subestações</h3>
+        <p>Bases de transformadores com bacia de óleo, fundações de pórticos, canaletas e pátios de energia.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+
+      <a href="/servicos/concretagem-piso-industrial/" class="home-srv-card">
+        <h3>Piso Industrial</h3>
+        <p>Concretagem bombeada de alta resistência, nivelamento preciso, acabamento mecanizado e juntas.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+
+      <a href="/servicos/bases-de-tanques/" class="home-srv-card">
+        <h3>Bases de Tanques e Silos</h3>
+        <p>Placas circulares, anéis de concreto armado, concretagem contínua e proteção ambiental para terminais.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+
+      <a href="/servicos/drenagem/" class="home-srv-card">
+        <h3>Drenagem</h3>
+        <p>Micro e macrodrenagem, redes tubulares em concreto e PEAD, galerias, bueiros e drenagem profunda.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+
+      <a href="/servicos/armacao/" class="home-srv-card">
+        <h3>Armação</h3>
+        <p>Corte, dobra e montagem de armaduras pesadas em aço CA-50 e CA-60 para estruturas industriais.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+
+      <a href="/servicos/carpintaria/" class="home-srv-card">
+        <h3>Carpintaria</h3>
+        <p>Fôrmas estruturais em compensado plastificado, escoramentos e travamentos para blocos e drenagem.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+
+      <a href="/servicos/impermeabilizacao/" class="home-srv-card">
+        <h3>Impermeabilização</h3>
+        <p>Instalação de geomembrana PEAD com termofusão, extrusão e testes de estanqueidade em 100% das soldas.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+
+      <a href="/servicos/muro-de-terra-armada/" class="home-srv-card">
+        <h3>Muro de Terra Armada</h3>
+        <p>Contenções em solo reforçado com escamas pré-moldadas, aterro controlado e drenagem interna.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+
+      <a href="/servicos/tunnel-liner/" class="home-srv-card">
+        <h3>Tunnel Liner</h3>
+        <p>Travessias subterrâneas por método não destrutivo sob rodovias, ferrovias e plantas em operação.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+
+      <a href="/servicos/integridade-ferrovia/" class="home-srv-card">
+        <h3>Integridade de Ferrovia</h3>
+        <p>Estabilização de taludes, combate a erosões, drenagem e obras na faixa de domínio ferroviária.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+
+      <a href="/servicos/parques-solares/" class="home-srv-card">
+        <h3>Parques Solares</h3>
+        <p>Obras civis, canais de drenagem revestidos, bacias de contenção e acessos para usinas fotovoltaicas.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+
+      <a href="/servicos/predios-administrativos/" class="home-srv-card">
+        <h3>Prédios Administrativos</h3>
+        <p>Edificações de apoio, escritórios, portarias e salas de O&amp;M em alvenaria estrutural de blocos.</p>
+        <span class="home-srv-link">Ver serviço &rarr;</span>
+      </a>
+    </div>
+
+    <div class="home-srv-footer">
+      <a href="/contato/" class="home-srv-cta">Solicitar Orçamento Técnico</a>
+    </div>
+  </div>
+</section>
+
 <section class="portfolio-carousel-section" id="noticias">
     <div class="portfolio-container">
         
@@ -1392,6 +1634,86 @@
 
     </div>
 </section>
+
+<!-- SEÇÃO DE CERTIFICAÇÕES (PRÉ-FOOTER) -->
+<section class="focus-certs-strip" aria-labelledby="focus-certs-heading">
+  <div class="focus-certs-container">
+    <div class="focus-certs-header">
+      <span class="focus-certs-eyebrow">Excelência Comprovada</span>
+      <h2 id="focus-certs-heading">Gestão Certificada em Todas as Obras</h2>
+    </div>
+
+    <div class="focus-certs-grid">
+      <!-- ISO 9001 -->
+      <article class="focus-cert-item">
+        <div class="focus-cert-seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" opacity="0.45"/>
+            <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="2"/>
+            <circle cx="32" cy="27" r="10" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M27.5 27L30.5 30L36.5 24" stroke="#f44362" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M26 35.5L23.5 47L32 43L40.5 47L38 35.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="focus-cert-info">
+          <strong class="focus-cert-code">ISO 9001</strong>
+          <span class="focus-cert-label">Qualidade</span>
+        </div>
+      </article>
+
+      <!-- ISO 14001 -->
+      <article class="focus-cert-item">
+        <div class="focus-cert-seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" opacity="0.45"/>
+            <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="2"/>
+            <path d="M44 20C32 20 22 26 22 39C22 41 22.4 42.6 23 44C24.4 44.6 26 45 28 45C40 45 45 35 44 20Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M21 45C25.5 39 31.5 33 39 27" stroke="#f44362" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="focus-cert-info">
+          <strong class="focus-cert-code">ISO 14001</strong>
+          <span class="focus-cert-label">Meio Ambiente</span>
+        </div>
+      </article>
+
+      <!-- ISO 45001 -->
+      <article class="focus-cert-item">
+        <div class="focus-cert-seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" opacity="0.45"/>
+            <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="2"/>
+            <path d="M32 18L44 23V32.5C44 40 38.8 45.8 32 48C25.2 45.8 20 40 20 32.5V23L32 18Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M32 26V38M26 32H38" stroke="#f44362" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="focus-cert-info">
+          <strong class="focus-cert-code">ISO 45001</strong>
+          <span class="focus-cert-label">Saúde e Segurança</span>
+        </div>
+      </article>
+
+      <!-- PBQP-H -->
+      <article class="focus-cert-item">
+        <div class="focus-cert-seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" opacity="0.45"/>
+            <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="2"/>
+            <path d="M21 44V26L32 19L43 26V44" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 44H46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <rect x="28" y="34" width="8" height="10" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M28 28H36" stroke="#f44362" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="focus-cert-info">
+          <strong class="focus-cert-code">PBQP-H</strong>
+          <span class="focus-cert-label">Qualidade do Habitat</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="contact-cta-section" id="contato">
     <div class="cta-overlay"></div>
 

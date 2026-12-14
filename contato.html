@@ -4,213 +4,387 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contato - Focus Infraestrutura</title>
-    
+    <meta name="description" content="Entre em contato com a Focus Infraestrutura em Palmas - TO para planejar, estruturar e executar seu projeto de engenharia e infraestrutura pesada.">
+
     <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/logo.png">
     <link rel="apple-touch-icon" sizes="512x512" href="/assets/images/logo.png">
 
     <link rel="stylesheet" href="/assets/css/header.css">
     <link rel="stylesheet" href="/assets/css/footer.css">
-    
+
     <script src="/assets/js/header-component.js" defer></script>
-    
+
     <style>
+        /* --- Variáveis da Identidade Focus Infraestrutura --- */
+        :root {
+            --focus-dark: #261012;
+            --focus-maroon: #4a151b;
+            --focus-wine: #7c1927;
+            --focus-accent: #f44362;
+            --focus-accent-hover: #d62f4e;
+            --focus-bg-light: #f8f5f5;
+            --focus-bg-alt: #f1ebeb;
+            --focus-surface: #ffffff;
+            --focus-border: #e6dcdc;
+            --focus-text: #382c2d;
+            --focus-muted: #685859;
+        }
+
         /* --- Configurações Globais --- */
-        * {
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html,
+        body {
+            width: 100%;
+            overflow-x: clip;
         }
 
         body {
-            background-color: #f8fafc;
-            color: #334155;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--focus-bg-light);
+            color: var(--focus-text);
             padding-top: 80px; /* Espaço para o header fixo */
             display: flex;
             flex-direction: column;
             min-height: 100vh;
         }
 
-        /* --- Banner de Entrada --- */
+        .contact-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* --- Hero / Banner de Entrada (Padrão Focus) --- */
         .contact-banner {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(64, 0, 15, 0.95)), 
-                        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80');
+            width: 100%;
+            background:
+                linear-gradient(135deg, rgba(34, 13, 15, 0.93) 0%, rgba(74, 21, 27, 0.86) 100%),
+                url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80');
             background-size: cover;
             background-position: center;
             color: #ffffff;
-            padding: 60px 20px;
-            text-align: center;
+            padding: 4.5rem 0 4rem;
+        }
+
+        .contact-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #f497a6;
+        }
+
+        .contact-eyebrow::before {
+            content: "";
+            display: inline-block;
+            width: 3px;
+            height: 14px;
+            background-color: var(--focus-accent);
+            border-radius: 2px;
         }
 
         .contact-banner h1 {
-            font-size: 42px;
+            max-width: 780px;
+            font-size: clamp(2rem, 3.8vw, 2.9rem);
             font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
+            line-height: 1.15;
+            color: #ffffff;
+            margin-bottom: 1rem;
         }
 
         .contact-banner p {
-            font-size: 18px;
-            color: #cbd5e1;
-            max-width: 600px;
-            margin: 0 auto;
-            line-height: 1.5;
+            max-width: 680px;
+            font-size: 1.08rem;
+            line-height: 1.65;
+            color: #e6d9da;
+            margin-bottom: 1.75rem;
         }
 
-        /* --- Seção Centralizada de Contato --- */
-        .contact-container {
-            flex: 1;
+        .contact-certs {
             display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .contact-cert-badge {
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            padding: 60px 20px;
+            padding: 0.45rem 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 6px;
+            background-color: rgba(38, 16, 18, 0.55);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #f8eeee;
+        }
+
+        /* --- Seção Principal de Canais de Contato --- */
+        .contact-section {
+            flex: 1;
+            width: 100%;
+            padding: 4.25rem 0;
+            background-color: var(--focus-bg-light);
+        }
+
+        .section-header {
+            max-width: 720px;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--focus-wine);
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+            line-height: 1.2;
+            color: var(--focus-dark);
+            margin-bottom: 0.7rem;
+        }
+
+        .section-header p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--focus-muted);
+        }
+
+        /* Grid de Cards no Padrão da Página de Serviços */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
         }
 
         .contact-card {
-            background: #ffffff;
-            width: 100%;
-            max-width: 580px; /* Largura perfeita para leitura centralizada */
-            border-radius: 16px;
-            padding: 45px 35px;
-            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
-            border: 1px solid #e2e8f0;
-            text-align: center; /* Garante a centralização de todos os textos */
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 1.85rem;
+            background-color: var(--focus-surface);
+            border: 1px solid var(--focus-border);
+            border-top: 4px solid var(--focus-maroon);
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(38, 16, 18, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
         }
 
-        /* Blocos de Informação */
-        .contact-block {
-            margin-bottom: 35px;
+        .contact-card:hover {
+            transform: translateY(-4px);
+            border-top-color: var(--focus-accent);
+            box-shadow: 0 12px 26px rgba(38, 16, 18, 0.1);
         }
 
-        .contact-block h2 {
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #800020; /* Nosso Vermelho Escuro */
-            margin-bottom: 8px;
+        .contact-card-label {
+            font-size: 0.8rem;
             font-weight: 700;
-        }
-
-        .contact-block p, .contact-block a {
-            font-size: 18px;
-            color: #334155;
-            line-height: 1.6;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .contact-block a:hover {
-            color: #ba183d;
-        }
-
-        /* Divisor interno sutil */
-        .contact-divider {
-            height: 1px;
-            background-color: #e2e8f0;
-            width: 60%;
-            margin: 0 auto 30px auto;
-        }
-
-        /* Redes Sociais Centralizadas */
-        .contact-socials-title {
-            font-size: 13px;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #94a3b8;
-            margin-bottom: 15px;
+            letter-spacing: 0.09em;
+            color: var(--focus-wine);
+            margin-bottom: 0.65rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.25rem;
+            color: var(--focus-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-card p {
+            font-size: 0.96rem;
+            line-height: 1.65;
+            color: var(--focus-muted);
+            margin-bottom: 1.25rem;
+            flex-grow: 1;
+        }
+
+        .contact-card-value {
+            display: inline-block;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--focus-dark);
+            text-decoration: none;
+            word-break: break-word;
+            transition: color 0.2s ease;
+        }
+
+        .contact-card-value:hover,
+        .contact-card-value:focus-visible {
+            color: var(--focus-accent);
+            text-decoration: underline;
+            outline: none;
+        }
+
+        .contact-address-text {
+            font-size: 0.98rem;
+            font-weight: 600;
+            line-height: 1.65;
+            color: var(--focus-dark);
+        }
+
+        /* Faixa de Redes Sociais + CTA Rápido */
+        .contact-social-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            padding: 1.85rem 2rem;
+            background: linear-gradient(135deg, var(--focus-dark) 0%, var(--focus-maroon) 100%);
+            border-radius: 10px;
+            color: #ffffff;
+        }
+
+        .contact-social-info h3 {
+            font-size: 1.25rem;
+            color: #ffffff;
+            margin-bottom: 0.35rem;
+        }
+
+        .contact-social-info p {
+            font-size: 0.95rem;
+            color: #e6d9da;
+        }
+
+        .contact-social-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.25rem;
         }
 
         .contact-socials-row {
             display: flex;
-            justify-content: center;
-            gap: 20px;
+            align-items: center;
+            gap: 0.75rem;
         }
 
-        /* Links das Redes em Formato de Círculo */
         .social-circle {
-            width: 45px;
-            height: 45px;
-            background-color: #f1f5f9;
-            color: #800020;
+            width: 44px;
+            height: 44px;
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
             border-radius: 50%;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
         }
 
         .social-circle svg {
-            width: 20 ;
-            height: 20;
+            width: 19px;
+            height: 19px;
             fill: currentColor;
         }
 
-        .social-circle:hover {
-            background-color: #800020;
-            color: #ffffff;
+        .social-circle:hover,
+        .social-circle:focus-visible {
+            background-color: var(--focus-accent);
+            border-color: var(--focus-accent);
             transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(128, 0, 32, 0.2);
+            outline: none;
+        }
+
+        .contact-cta-btn {
+            display: inline-block;
+            padding: 0.85rem 1.65rem;
+            border-radius: 6px;
+            background-color: var(--focus-accent);
+            color: #ffffff;
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .contact-cta-btn:hover,
+        .contact-cta-btn:focus-visible {
+            background-color: var(--focus-accent-hover);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        /* --- Seção da Faixa do Mapa --- */
+        .map-section {
+            background-color: var(--focus-bg-alt);
+            border-top: 1px solid var(--focus-border);
+            padding: 4.25rem 0;
+            width: 100%;
+        }
+
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            height: 440px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(38, 16, 18, 0.08);
+            border: 1px solid var(--focus-border);
+            background-color: #ffffff;
+        }
+
+        .map-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
         }
 
         /* --- Responsividade --- */
-        @media (max-width: 480px) {
-            .contact-banner h1 { font-size: 32px; }
-            .contact-banner p { font-size: 15px; }
-            .contact-card { padding: 35px 20px; }
-            .contact-block p, .contact-block a { font-size: 16px; }
+        @media (max-width: 768px) {
+            .contact-banner {
+                padding: 3.5rem 0 3rem;
+            }
+
+            .contact-section,
+            .map-section {
+                padding: 3rem 0;
+            }
+
+            .contact-social-bar {
+                padding: 1.5rem;
+            }
+
+            .map-wrapper {
+                height: 320px;
+            }
         }
-        /* --- Seção da Faixa do Mapa --- */
-.map-section {
-    background-color: #f1f5f9; /* Faixa com fundo cinza sutil */
-    border-top: 1px solid #e2e8f0;
-    border-bottom: 1px solid #e2e8f0;
-    padding: 60px 0; /* Espaçamento vertical da faixa */
-    width: 100%;
-}
 
-.map-container {
-    max-width: 1140px; /* Alinhado com a largura padrão do container do footer */
-    margin: 0 auto;
-    padding: 0 20px;
-}
+        @media (max-width: 480px) {
+            .contact-cta-btn {
+                width: 100%;
+                text-align: center;
+            }
 
-.map-section h3 {
-    text-align: center;
-    font-size: 24px;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: #0f172a;
-    margin-bottom: 30px;
-    letter-spacing: 0.5px;
-}
-
-/* Container que mantém a proporção do mapa e impede quebras em telas pequenas */
-.map-wrapper {
-    position: relative;
-    width: 100%;
-    height: 450px; /* Altura ideal para desktop */
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-    border: 1px solid #cbd5e1;
-}
-
-.map-wrapper iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
-/* Ajuste de altura para celulares */
-@media (max-width: 768px) {
-    .map-section { padding: 40px 0; }
-    .map-wrapper { height: 320px; }
-    .map-section h3 { font-size: 20px; margin-bottom: 20px; }
-}
+            .contact-social-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
     </style>
 </head>
 <body>
@@ -218,66 +392,105 @@
     <custom-header></custom-header>
 
     <section class="contact-banner">
-        <h1>Contato</h1>
-        <p>Entre em contato conosco para planejar, estruturar e executar o seu projeto de infraestrutura.</p>
+        <div class="contact-wrapper">
+            <span class="contact-eyebrow">Atendimento Técnico e Comercial</span>
+            <h1>Fale com a Focus Infraestrutura</h1>
+            <p>
+                Entre em contato com nossa equipe de engenharia para planejar, estruturar e executar o seu
+                projeto de infraestrutura com segurança, prazo e rigor normativo.
+            </p>
+            <div class="contact-certs" aria-label="Certificações da Focus Infraestrutura">
+                <span class="contact-cert-badge">ISO 9001 — Qualidade</span>
+                <span class="contact-cert-badge">ISO 14001 — Meio Ambiente</span>
+                <span class="contact-cert-badge">ISO 45001 — Saúde e Segurança</span>
+                <span class="contact-cert-badge">PBQP-H</span>
+            </div>
+        </div>
     </section>
 
-    <main class="contact-container">
-        <div class="contact-card">
-            
-            <div class="contact-block">
-                <h2>Telefone</h2>
-                <p><a href="tel:63992245975">(63) 99224-5975</a></p>
-            </div>
-
-            <div class="contact-divider"></div>
-
-            <div class="contact-block">
-                <h2>E-mail</h2>
-                <p><a href="mailto:contato@focusinfraestrutura.com.br">contato@focusinfraestrutura.com.br</a></p>
-            </div>
-
-            <div class="contact-divider"></div>
-
-            <div class="contact-block">
-                <h2>Localização</h2>
+    <main class="contact-section">
+        <div class="contact-wrapper">
+            <header class="section-header">
+                <span class="section-tag">01 / Canais Diretos</span>
+                <h2>Como Podemos Ajudar no Seu Projeto</h2>
                 <p>
-                Av. Joaquim Teotônio Segurado, Q. ACSU-SO 10,<br>
-                <br>
-                Shopping da Cidade, Conj. 01, Lote 06, Loja 21<br>
-<br>
-                Palmas - TO | 77.001-004
-            </p>
+                    Envie seus projetos executivos, memoriais descritivos, sondagens ou editais pelos nossos
+                    canais oficiais de atendimento.
+                </p>
+            </header>
+
+            <div class="contact-grid">
+                <article class="contact-card">
+                    <span class="contact-card-label">Atendimento Telefônico</span>
+                    <h3>Telefone</h3>
+                    <p>Fale diretamente com nossa equipe comercial para tirar dúvidas técnicas ou alinhar uma visita ao canteiro.</p>
+                    <a href="tel:63992245975" class="contact-card-value">(63) 99224-5975</a>
+                </article>
+
+                <article class="contact-card">
+                    <span class="contact-card-label">Orçamentos e Editais</span>
+                    <h3>E-mail</h3>
+                    <p>Encaminhe pranchas, planilhas de quantitativos e solicitações de proposta técnica para análise da engenharia.</p>
+                    <a href="mailto:contato@focusinfraestrutura.com.br" class="contact-card-value">contato@focusinfraestrutura.com.br</a>
+                </article>
+
+                <article class="contact-card">
+                    <span class="contact-card-label">Escritório Administrativo</span>
+                    <h3>Localização</h3>
+                    <div class="contact-address-text">
+                        Av. Joaquim Teotônio Segurado, Q. ACSU-SO 10<br>
+                        Shopping da Cidade, Conj. 01, Lote 06, Loja 21<br>
+                        Palmas - TO | CEP 77.001-004
+                    </div>
+                </article>
             </div>
 
-            <div class="contact-divider"></div>
+            <div class="contact-social-bar">
+                <div class="contact-social-info">
+                    <h3>Conecte-se com a Focus Infraestrutura</h3>
+                    <p>Acompanhe nossas obras, frentes de serviço e novidades nas redes sociais.</p>
+                </div>
 
-            <div class="contact-socials-title">Conecte-se Conosco</div>
-            <div class="contact-socials-row">
-                <a href="https://facebook.com" target="_blank" rel="noopener" class="social-circle" aria-label="Facebook">
-                    <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
-                </a>
-                <a href="https://instagram.com" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram">
-                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-circle" aria-label="LinkedIn">
-                    <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                </a>
+                <div class="contact-social-actions">
+                    <div class="contact-socials-row">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
+                        </a>
+                        <a href="https://instagram.com/focusinfraestrutura" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                    </div>
+                    <a href="mailto:contato@focusinfraestrutura.com.br" class="contact-cta-btn">Enviar E-mail</a>
+                </div>
             </div>
-
         </div>
-        <!-- Seção do Google Maps -->
-
     </main>
-<section class="map-section">
-    <div class="map-container">
-        <h3>Nossa Localização</h3>
-        
-        <div class="map-wrapper">
-           <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3927.0198518323855!2d-48.337065725923246!3d-10.179041509941046!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9324cb6bff9c4211%3A0x75113c21746f5d09!2sShopping%20da%20Cidade!5e0!3m2!1spt-BR!2sbr!4v1786131920384!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    <section class="map-section">
+        <div class="contact-wrapper">
+            <header class="section-header">
+                <span class="section-tag">02 / Onde Estamos</span>
+                <h2>Nossa Localização em Palmas - TO</h2>
+                <p>Shopping da Cidade — Av. Joaquim Teotônio Segurado, Plano Diretor Sul/Norte, Palmas - TO.</p>
+            </header>
+
+            <div class="map-wrapper">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3927.0198518323855!2d-48.337065725923246!3d-10.179041509941046!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9324cb6bff9c4211%3A0x75113c21746f5d09!2sShopping%20da%20Cidade!5e0!3m2!1spt-BR!2sbr!4v1786131920384!5m2!1spt-BR!2sbr"
+                    width="600"
+                    height="450"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    title="Mapa de localização da Focus Infraestrutura no Shopping da Cidade em Palmas - TO">
+                </iframe>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
+
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-column branding-col">
@@ -294,9 +507,9 @@
                 <ul class="footer-links">
                     <li><a href="/">Home</a></li>
                     <li><a href="/#quem-somos">Quem Somos</a></li>
-                    <li><a href="servicos">Serviços</a></li>
-                    <li><a href="noticias">Notícias</a></li>
-                    <li><a href="contato">Contato</a></li>
+                    <li><a href="/servicos/">Serviços</a></li>
+                    <li><a href="/noticias/">Notícias</a></li>
+                    <li><a href="/contato/">Contato</a></li>
                 </ul>
             </div>
             <div class="footer-column">
@@ -309,20 +522,17 @@
             <div class="footer-column">
                 <h3>Onde Estamos</h3>
                 <p class="footer-address">
-                Av. Joaquim Teotônio Segurado, Q. ACSU-SO 10,<br>
-                <br>
-                Shopping da Cidade, Conj. 01, Lote 06, Loja 21<br>
-<br>
-                Palmas - TO | 77.001-004
-            </p>
+                    Av. Joaquim Teotônio Segurado, Q. ACSU-SO 10,<br>
+                    Shopping da Cidade, Conj. 01, Lote 06, Loja 21<br>
+                    Palmas - TO | 77.001-004
+                </p>
             </div>
         </div>
         <div class="footer-bottom">
-        <div class="footer-bottom-container">
-            <p>&copy; 2026 Focus Infraestrutura. Todos os direitos reservados.</p>
-            
+            <div class="footer-bottom-container">
+                <p>&copy; 2026 Focus Infraestrutura. Todos os direitos reservados.</p>
+            </div>
         </div>
-    </div>
     </footer>
 
 </body>

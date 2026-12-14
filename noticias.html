@@ -3,200 +3,492 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notícias e Novidades - Focus Infraestrutura</title>
+    <title>Notícias e Artigos - Focus Infraestrutura</title>
+    <meta name="description" content="Acompanhe artigos técnicos, novidades, inovações e bastidores das obras de engenharia e infraestrutura pesada da Focus Infraestrutura.">
 
     <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/logo.png">
     <link rel="apple-touch-icon" sizes="512x512" href="/assets/images/logo.png">
 
     <link rel="stylesheet" href="/assets/css/header.css">
     <link rel="stylesheet" href="/assets/css/footer.css">
-    
-    <style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
 
-    body {
-        background-color: #f8fafc;
-        color: #334155;
-        padding-top: 80px;
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-    }
-
-    .news-banner {
-        background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(64, 0, 15, 0.9)), 
-                    url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80');
-        background-size: cover;
-        background-position: center;
-        color: #ffffff;
-        padding: 60px 20px;
-        text-align: center;
-    }
-
-    .news-banner h1 {
-        font-size: 42px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 12px;
-    }
-
-    .news-container {
-        flex: 1;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 60px 20px;
-        width: 100%;
-    }
-
-    /* 🔥 GRID RESPONSIVO: 3 colunas no Desktop, 2 no Tablet, 1 no Celular */
-    .news-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 30px;
-    }
-    
-    .news-card-link {
-        text-decoration: none;
-        color: inherit;
-        display: block;
-    }
-
-    /* Estilização do Card como um container unificado */
-    .news-card {
-        background: #ffffff;
-        border-radius: 12px;
-        overflow: hidden; /* Garante que a imagem siga as bordas arredondadas */
-        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.02);
-        border: 1px solid #e2e8f0;
-        height: 100%; /* Força todos os cards a terem a mesma altura na fileira */
-        display: flex;
-        flex-direction: column;
-        transition: all 0.3s ease;
-    }
-
-    /* 🔥 Área da imagem personalizada */
-    .news-card-thumb {
-        height: 200px;
-        background-size: cover;
-        background-position: center;
-        width: 100%;
-        border-bottom: 1px solid #e2e8f0;
-        transition: transform 0.5s ease;
-    }
-
-    .news-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px rgba(128, 0, 32, 0.1);
-        border-color: #800020;
-    }
-
-    /* Espaçamento interno dos textos do card */
-    .news-card-body {
-        padding: 25px;
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-    }
-
-    .news-date {
-        font-size: 12px;
-        color: #800020;
-        font-weight: 700;
-        text-transform: uppercase;
-        margin-bottom: 10px;
-        letter-spacing: 0.5px;
-    }
-
-    .news-card h2 {
-        font-size: 20px;
-        color: #0f172a;
-        margin-bottom: 12px;
-        font-weight: 700;
-        line-height: 1.4;
-    }
-
-    .news-card p {
-        font-size: 15px;
-        color: #64748b;
-        line-height: 1.6;
-        margin-bottom: 20px;
-        /* Limita o resumo a no máximo 3 linhas para manter o design alinhado */
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-
-    .read-more {
-        display: inline-flex;
-        align-items: center;
-        color: #800020;
-        font-weight: 700;
-        font-size: 14px;
-        gap: 5px;
-        margin-top: auto; /* Empurra o botão sempre para o rodapé do card */
-    }
-
-    /* 📱 Ajustes de Responsividade (Media Queries) */
-    @media (max-width: 1024px) {
-        .news-grid {
-            grid-template-columns: repeat(2, 1fr); /* 2 colunas em tablets */
-            gap: 20px;
-        }
-    }
-
-    @media (max-width: 640px) {
-        .news-grid {
-            grid-template-columns: 1fr; /* 1 única coluna em celulares */
-        }
-        .news-banner h1 {
-            font-size: 32px;
-        }
-    }
-</style>
     <script src="/assets/js/header-component.js" defer></script>
+
+    <style>
+        /* --- Variáveis da Identidade Focus Infraestrutura --- */
+        :root {
+            --focus-dark: #261012;
+            --focus-maroon: #4a151b;
+            --focus-wine: #7c1927;
+            --focus-accent: #f44362;
+            --focus-accent-hover: #d62f4e;
+            --focus-bg-light: #f8f5f5;
+            --focus-bg-alt: #f1ebeb;
+            --focus-surface: #ffffff;
+            --focus-border: #e6dcdc;
+            --focus-text: #382c2d;
+            --focus-muted: #685859;
+        }
+
+        /* --- Configurações Globais --- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            width: 100%;
+            overflow-x: clip;
+        }
+
+        body {
+            
+            background-color: var(--focus-bg-light);
+            color: var(--focus-text);
+            padding-top: 80px; /* Espaço para o header fixo */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .news-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* --- Hero / Banner de Entrada (Padrão Focus) --- */
+        .news-banner {
+            width: 100%;
+            background:
+                linear-gradient(135deg, rgba(34, 13, 15, 0.93) 0%, rgba(74, 21, 27, 0.86) 100%),
+                url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 4.5rem 0 4rem;
+        }
+
+        .news-breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.88rem;
+            color: #d8c7c9;
+        }
+
+        .news-breadcrumbs a {
+            color: #f497a6;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .news-breadcrumbs a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .news-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin-bottom: 0.85rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #f497a6;
+        }
+
+        .news-eyebrow::before {
+            content: "";
+            display: inline-block;
+            width: 3px;
+            height: 14px;
+            background-color: var(--focus-accent);
+            border-radius: 2px;
+        }
+
+        .news-banner h1 {
+            max-width: 780px;
+            font-size: clamp(2rem, 3.8vw, 2.9rem);
+            font-weight: 800;
+            line-height: 1.15;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .news-banner p {
+            max-width: 700px;
+            font-size: 1.08rem;
+            line-height: 1.65;
+            color: #e6d9da;
+        }
+
+        /* --- Área Principal de Publicações --- */
+        .news-section {
+            flex: 1;
+            width: 100%;
+            padding: 4.25rem 0;
+            background-color: var(--focus-bg-light);
+        }
+
+        .section-header {
+            max-width: 760px;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--focus-wine);
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+            line-height: 1.2;
+            color: var(--focus-dark);
+            margin-bottom: 0.65rem;
+        }
+
+        .section-header p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--focus-muted);
+        }
+
+        /* --- Grid Responsivo de Artigos --- */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .news-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            height: 100%;
+        }
+
+        .news-card-link:focus-visible {
+            outline: 2px solid var(--focus-accent);
+            outline-offset: 4px;
+            border-radius: 8px;
+        }
+
+        .news-card {
+            background-color: var(--focus-surface);
+            border: 1px solid var(--focus-border);
+            border-top: 4px solid var(--focus-maroon);
+            border-radius: 8px;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 16px rgba(38, 16, 18, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
+        }
+
+        .news-card-link:hover .news-card,
+        .news-card-link:focus-visible .news-card {
+            transform: translateY(-4px);
+            border-top-color: var(--focus-accent);
+            box-shadow: 0 12px 26px rgba(38, 16, 18, 0.11);
+        }
+
+        /* Container para zoom suave da imagem sem vazar do card */
+        .news-card-thumb-wrap {
+            width: 100%;
+            height: 205px;
+            overflow: hidden;
+            background-color: var(--focus-dark);
+            border-bottom: 1px solid var(--focus-border);
+        }
+
+        .news-card-thumb {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.4s ease;
+        }
+
+        .news-card-link:hover .news-card-thumb {
+            transform: scale(1.04);
+        }
+
+        .news-card-body {
+            padding: 1.65rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .news-date {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 0.25rem 0.65rem;
+            margin-bottom: 0.85rem;
+            border-radius: 5px;
+            background-color: rgba(124, 25, 39, 0.09);
+            color: var(--focus-wine);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .news-card h3 {
+            font-size: 1.2rem;
+            color: var(--focus-dark);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+            line-height: 1.35;
+            transition: color 0.2s ease;
+        }
+
+        .news-card-link:hover .news-card h3 {
+            color: var(--focus-wine);
+        }
+
+        .news-card p {
+            font-size: 0.95rem;
+            color: var(--focus-muted);
+            line-height: 1.6;
+            margin-bottom: 1.35rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            margin-top: auto;
+            color: var(--focus-wine);
+            font-weight: 700;
+            font-size: 0.92rem;
+            transition: color 0.2s ease, gap 0.2s ease;
+        }
+
+        .news-card-link:hover .read-more {
+            color: var(--focus-accent);
+            gap: 0.55rem;
+        }
+
+        /* Estado vazio */
+        .news-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3.5rem 1.5rem;
+            background-color: var(--focus-surface);
+            border: 1px solid var(--focus-border);
+            border-radius: 8px;
+        }
+
+        .news-empty p {
+            color: var(--focus-muted);
+            font-size: 1.05rem;
+        }
+
+        /* --- Faixa CTA Final --- */
+        .news-cta-bar {
+            margin-top: 3.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            padding: 2.25rem 2.5rem;
+            background: linear-gradient(135deg, var(--focus-dark) 0%, var(--focus-maroon) 100%);
+            border-radius: 10px;
+            color: #ffffff;
+        }
+
+        .news-cta-info {
+            max-width: 650px;
+        }
+
+        .news-cta-info h2 {
+            font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+            color: #ffffff;
+            margin-bottom: 0.45rem;
+        }
+
+        .news-cta-info p {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: #e6d9da;
+        }
+
+        .news-cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        .btn-focus-primary,
+        .btn-focus-outline {
+            display: inline-block;
+            padding: 0.9rem 1.65rem;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-focus-primary {
+            background-color: var(--focus-accent);
+            color: #ffffff;
+            border: 1px solid var(--focus-accent);
+        }
+
+        .btn-focus-primary:hover,
+        .btn-focus-primary:focus-visible {
+            background-color: var(--focus-accent-hover);
+            border-color: var(--focus-accent-hover);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .btn-focus-outline {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-focus-outline:hover,
+        .btn-focus-outline:focus-visible {
+            background-color: #ffffff;
+            color: var(--focus-dark);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        /* --- Responsividade --- */
+        @media (max-width: 1024px) {
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.35rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .news-banner {
+                padding: 3.5rem 0 3rem;
+            }
+
+            .news-section {
+                padding: 3rem 0;
+            }
+
+            .news-cta-bar {
+                padding: 1.75rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-cta-actions {
+                width: 100%;
+            }
+
+            .btn-focus-primary,
+            .btn-focus-outline {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 <body>
 
-        <custom-header></custom-header>
+    <custom-header></custom-header>
 
     <section class="news-banner">
-        <h1>Notícias & Artigos</h1>
-        <p>Acompanhe as novidades, inovações tecnológicas e os bastidores das nossas obras de engenharia.</p>
+        <div class="news-wrapper">
+            <nav class="news-breadcrumbs" aria-label="Navegação estrutural">
+                <a href="/">Home</a>
+                <span>/</span>
+                <span>Notícias</span>
+            </nav>
+            <span class="news-eyebrow">Conteúdo Técnico e Atualizações</span>
+            <h1>Notícias &amp; Artigos</h1>
+            <p>
+                Acompanhe análises técnicas de engenharia, boas práticas em campo, inovações e os
+                bastidores das nossas obras de infraestrutura pesada.
+            </p>
+        </div>
     </section>
 
-   <main class="news-container">
-        <div class="news-grid">
-    {% for post in collections.blog reversed %}
-    <a href="{{ post.url | url }}" class="news-card-link">
-        <article class="news-card">
-            
-            {% if post.data.thumb %}
-                <div class="news-card-thumb" style="background-image: url('{{ post.data.thumb }}')"></div>
-            {% else %}
-                <div class="news-card-thumb" style="background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80')"></div>
-            {% endif %}
-            
-            <div class="news-card-body">
-                <div class="news-date">{{ post.date | date: "%d/%m/%Y" }}</div>
-                <h2>{{ post.data.title }}</h2>
-                <p>{{ post.data.description }}</p>
-                <span class="read-more">Ler artigo completo &rarr;</span>
+    <main class="news-section">
+        <div class="news-wrapper">
+            <header class="section-header">
+                <span class="section-tag">01 / Publicações Recentes</span>
+                <h2>Engenharia Aplicada e Conhecimento de Obra</h2>
+                <p>Guias práticos sobre terraplenagem, fundações, drenagem, pavimentação, licenciamento e gestão de obras industriais.</p>
+            </header>
+
+            <div class="news-grid">
+                {% for post in collections.blog reversed %}
+                <a href="{{ post.url | url }}" class="news-card-link">
+                    <article class="news-card">
+                        <div class="news-card-thumb-wrap">
+                            {% if post.data.thumb %}
+                                <div class="news-card-thumb" style="background-image: url('{{ post.data.thumb }}')"></div>
+                            {% else %}
+                                <div class="news-card-thumb" style="background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80')"></div>
+                            {% endif %}
+                        </div>
+
+                        <div class="news-card-body">
+                            <span class="news-date">{{ post.date | date: "%d/%m/%Y" }}</span>
+                            <h3>{{ post.data.title }}</h3>
+                            <p>{{ post.data.description }}</p>
+                            <span class="read-more">Ler artigo completo &rarr;</span>
+                        </div>
+                    </article>
+                </a>
+                {% else %}
+                <div class="news-empty">
+                    <p>Nenhum artigo publicado ainda.</p>
+                </div>
+                {% endfor %}
             </div>
-        </article>
-    </a>
-    {% else %}
-    <div style="grid-column: 1 / -1; text-align: center; padding: 40px 0;">
-        <p style="color: #64748b; font-size: 18px;">Nenhum artigo publicado ainda.</p>
-    </div>
-    {% endfor %}
-</div>
+
+            <div class="news-cta-bar">
+                <div class="news-cta-info">
+                    <h2>Precisa de suporte técnico para sua próxima obra?</h2>
+                    <p>Conheça nosso portfólio completo de serviços ou fale diretamente com a equipe de engenharia da Focus Infraestrutura.</p>
+                </div>
+                <div class="news-cta-actions">
+                    <a href="/servicos/" class="btn-focus-outline">Ver Serviços</a>
+                    <a href="/contato/" class="btn-focus-primary">Solicitar Orçamento</a>
+                </div>
+            </div>
+        </div>
     </main>
 
     <footer class="footer">
@@ -213,11 +505,11 @@
             <div class="footer-column">
                 <h3>Navegação</h3>
                 <ul class="footer-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="quem-somos.html">Quem Somos</a></li>
-                    <li><a href="servicos.html">Serviços</a></li>
-                    <li><a href="noticias.html">Notícias</a></li>
-                    <li><a href="index.html#contato">Contato</a></li>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/quem-somos/">Quem Somos</a></li>
+                    <li><a href="/servicos/">Serviços</a></li>
+                    <li><a href="/noticias/">Notícias</a></li>
+                    <li><a href="/contato/">Contato</a></li>
                 </ul>
             </div>
             <div class="footer-column">
@@ -230,20 +522,17 @@
             <div class="footer-column">
                 <h3>Onde Estamos</h3>
                 <p class="footer-address">
-                Av. Joaquim Teotônio Segurado, Q. ACSU-SO 10,<br>
-                <br>
-                Shopping da Cidade, Conj. 01, Lote 06, Loja 21<br>
-<br>
-                Palmas - TO | 77.001-004
-            </p>
+                    Av. Joaquim Teotônio Segurado, Q. ACSU-SO 10,<br>
+                    Shopping da Cidade, Conj. 01, Lote 06, Loja 21<br>
+                    Palmas - TO | 77.001-004
+                </p>
             </div>
         </div>
-       <div class="footer-bottom">
-        <div class="footer-bottom-container">
-            <p>&copy; 2026 Focus Infraestrutura. Todos os direitos reservados.</p>
-            
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <p>&copy; 2026 Focus Infraestrutura. Todos os direitos reservados.</p>
+            </div>
         </div>
-    </div>
     </footer>
 
 </body>

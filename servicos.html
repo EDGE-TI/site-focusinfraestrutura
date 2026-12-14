@@ -1,365 +1,994 @@
+---
+title: "Serviços de Engenharia e Infraestrutura Pesada | Focus Infraestrutura"
+description: "Conheça o portfólio completo da Focus Infraestrutura: terraplenagem, fundações, pavimentação, drenagem, obras civis industriais, subestações, ferrovias, parques solares, tunnel liner e terra armada."
+permalink: "/servicos/"
+eleventyExcludeFromCollections: true
+---
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Serviços - Focus Infraestrutura</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
 
-    <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/logo.png">
-    <link rel="apple-touch-icon" sizes="512x512" href="/assets/images/logo.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/logo.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="/assets/images/logo.png">
 
-    <link rel="stylesheet" href="/assets/css/header.css">
-    <link rel="stylesheet" href="/assets/css/footer.css">
+  <link rel="stylesheet" href="/assets/css/root.css">
+  <link rel="stylesheet" href="/assets/css/header.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
 
-    <style>
-        /* --- Configurações Globais da Página --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+  <script src="/assets/js/header-component.js" defer></script>
+  <script src="/assets/js/footer-component.js" defer></script>
 
-        body {
-            background-color: #dadada;
-            color: #334155;
-            padding-top: 80px; /* Evita que o header fixo cubra o topo */
-        }
-
-        /* --- Banner de Introdução --- */
-        .services-banner {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(64, 0, 15, 0.95)), 
-                        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80');
-            background-size: cover;
-            background-position: center;
-            color: #ffffff;
-            padding: 80px 20px;
-            text-align: center;
-        }
-
-        .services-banner h1 {
-            font-size: 42px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-        }
-
-        .services-banner p {
-            font-size: 18px;
-            color: #cbd5e1;
-            max-width: 600px;
-            margin: 0 auto;
-            line-height: 1.5;
-        }
-
-        /* --- Seção de Cards de Serviços --- */
-        .services-page-section {
-            padding: 80px 20px;
-        }
-
-        .services-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr); /* 2 colunas grandes e imponentes */
-            gap: 40px;
-        }
-
-        /* O Card de Serviço Estilizado */
-        .service-page-card {
-            background-color: #ffffff;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
-            border: 1px solid #e2e8f0;
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Caixa de imagem do card */
-        .service-card-img {
-            width: 100%;
-            height: 280px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .service-card-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        /* Tag de numeração sobreposta à imagem */
-        .service-card-number {
-            position: absolute;
-            bottom: 20px;
-            left: 20px;
-            background-color: #800020; /*Nosso Vermelho Escuro*/
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 14px;
-            padding: 6px 16px;
-            border-radius: 6px;
-            box-shadow: 0 4px 10px rgba(128, 0, 32, 0.3);
-        }
-
-        /* Bloco de texto interno do card */
-        .service-card-body {
-            padding: 35px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .service-card-body h2 {
-            font-size: 24px;
-            color: #0f172a;
-            font-weight: 700;
-            margin-bottom: 15px;
-        }
-
-        .service-card-body p {
-            font-size: 16px;
-            color: #64748b;
-            line-height: 1.6;
-            margin-bottom: 25px;
-        }
-
-        /* --- Efeitos Hover dos Cards --- */
-        .service-page-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 40px rgba(128, 0, 32, 0.08);
-            border-color: rgba(128, 0, 32, 0.2);
-        }
-
-        .service-page-card:hover .service-card-img img {
-            transform: scale(1.06); /* Ligeiro zoom na foto do serviço */
-        }
-
-        /* --- Seção de Fechamento com Fundo Animado --- */
-.services-footer-cta-animated {
-    position: relative;
-    padding: 100px 20px;
-    text-align: center;
-    overflow: hidden; /* Garante que a animação não vase para fora da seção */
-    background-color: #0f172a; /* Cor de segurança caso o navegador seja antigo */
-}
-
-/* Camada 1: O Gradiente que se move sozinho */
-.animated-bg-gradient {
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    /* Mistura de tons de Vermelho Escuro/Bordô com Grafite da paleta corporativa */
-    background: linear-gradient(45deg, #740000, #4a0010, #421300, #800020, #3b0707);
-    background-size: 400% 400%;
-    z-index: 1;
-    animation: gradientFlowEffect 15s ease infinite; /* Loop infinito e suave */
-}
-
-/* Camada 2: Textura suave para quebrar a luz e dar tom desvanecido */
-.animated-bg-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle at center, transparent 20%, rgba(15, 23, 42, 0.6) 80%);
-    z-index: 2;
-}
-
-/* Container do Texto (Fica acima de todas as camadas do fundo) */
-.cta-narrow-content {
-    position: relative;
-    z-index: 3;
-    max-width: 700px;
-    margin: 0 auto;
-}
-
-.services-footer-cta-animated h2 {
-    font-size: 42px;
-    font-weight: 800;
-    color: #ffffff; /* Texto passa a ser branco para dar contraste com o fundo escuro */
-    margin-bottom: 20px;
-    letter-spacing: -0.5px;
-}
-
-/* Efeito extra de brilho cromático no próprio texto "Grande Valor" */
-.cta-highlight-shimmer {
-    color: #fcd34d; /* Dourado Champagne em harmonia com o header */
-    background: linear-gradient(90deg, #fcd34d, #ffffff, #fcd34d);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: textShine 4s linear infinite;
-    display: inline-block;
-}
-
-.services-footer-cta-animated p {
-    font-size: 19px;
-    color: #cbd5e1; /* Cinza claro com alta legibilidade */
-    line-height: 1.6;
-}
-
-/* --- KEYFRAMES (As engrenagens das animações) --- */
-
-/* 1. Faz o fundo se mover organicamente mudando as posições das cores */
-@keyframes gradientFlowEffect {
-    0% {
-        background-position: 0% 50%;
+  <style>
+    /* --- Variáveis da Identidade Focus Infraestrutura --- */
+    :root {
+      --focus-dark: #261012;
+      --focus-maroon: #4a151b;
+      --focus-wine: #7c1927;
+      --focus-accent: #f44362;
+      --focus-accent-hover: #d62f4e;
+      --focus-bg-light: #f8f5f5;
+      --focus-bg-alt: #f1ebeb;
+      --focus-surface: #ffffff;
+      --focus-border: #e6dcdc;
+      --focus-text: #382c2d;
+      --focus-muted: #685859;
     }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
-}
 
-/* 2. Passa um reflexo de luz sutil pelas letras douradas */
-@keyframes textShine {
-    to {
-        background-position: 200% center;
+    /* --- Configurações Globais --- */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-}
 
-/* --- Ajuste Responsivo --- */
-@media (max-width: 768px) {
-    .services-footer-cta-animated {
-        padding: 70px 20px;
+    html,
+    body {
+      width: 100%;
+      overflow-x: clip;
     }
-    .services-footer-cta-animated h2 {
-        font-size: 30px;
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--focus-bg-light);
+      color: var(--focus-text);
+      padding-top: 80px; /* Espaço para o header fixo */
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
     }
-    .services-footer-cta-animated p {
-        font-size: 16px;
+
+    .srvhub-main {
+      flex: 1;
+      width: 100%;
     }
-}
-    </style>
-    <script src="/assets/js/header-component.js" defer></script>
+
+    .srvhub-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* --- Hero / Banner de Entrada (Padrão Focus) --- */
+    .srvhub-hero {
+      width: 100%;
+      background:
+        linear-gradient(135deg, rgba(34, 13, 15, 0.93) 0%, rgba(74, 21, 27, 0.86) 100%),
+        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      color: #ffffff;
+      padding: 4.5rem 0 4rem;
+    }
+
+    .srvhub-breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      color: #d8c7c9;
+    }
+
+    .srvhub-breadcrumbs a {
+      color: #f497a6;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .srvhub-breadcrumbs a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .srvhub-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f497a6;
+    }
+
+    .srvhub-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 3px;
+      height: 14px;
+      background-color: var(--focus-accent);
+      border-radius: 2px;
+    }
+
+    .srvhub-hero h1 {
+      max-width: 820px;
+      font-size: clamp(2rem, 3.8vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 1rem;
+      overflow-wrap: break-word;
+    }
+
+    .srvhub-hero-lead {
+      max-width: 760px;
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: #e6d9da;
+      margin-bottom: 1.75rem;
+    }
+
+    .srvhub-certs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2rem;
+    }
+
+    .srvhub-cert-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      background-color: rgba(38, 16, 18, 0.55);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #f8eeee;
+    }
+
+    .srvhub-quicknav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .srvhub-quicknav a {
+      display: inline-block;
+      padding: 0.6rem 1.05rem;
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .srvhub-quicknav a:hover,
+    .srvhub-quicknav a:focus-visible {
+      background-color: var(--focus-accent);
+      border-color: var(--focus-accent);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    /* --- Seções por Categoria --- */
+    .srvhub-section {
+      width: 100%;
+      padding: 4.25rem 0;
+      background-color: var(--focus-bg-light);
+      scroll-margin-top: 90px;
+    }
+
+    .srvhub-section-alt {
+      background-color: var(--focus-bg-alt);
+      border-top: 1px solid var(--focus-border);
+      border-bottom: 1px solid var(--focus-border);
+    }
+
+    .srvhub-cat-header {
+      max-width: 780px;
+      margin-bottom: 2.5rem;
+    }
+
+    .srvhub-cat-tag {
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--focus-wine);
+    }
+
+    .srvhub-cat-header h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      line-height: 1.2;
+      color: var(--focus-dark);
+      margin-bottom: 0.7rem;
+    }
+
+    .srvhub-cat-header p {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--focus-muted);
+    }
+
+    /* --- Lista de Cards Horizontais com Imagem Lateral --- */
+    .srvhub-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .srvhub-card {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      min-width: 0;
+      background-color: var(--focus-surface);
+      border: 1px solid var(--focus-border);
+      border-top: 4px solid var(--focus-maroon);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(38, 16, 18, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
+    }
+
+    .srvhub-card:hover {
+      transform: translateY(-3px);
+      border-top-color: var(--focus-accent);
+      box-shadow: 0 14px 28px rgba(38, 16, 18, 0.11);
+    }
+
+    /* Imagem Lateral do Serviço */
+    .srvhub-card-media {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 255px;
+      background: linear-gradient(135deg, var(--focus-dark) 0%, var(--focus-maroon) 100%);
+      overflow: hidden;
+    }
+
+    .srvhub-card-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(38, 16, 18, 0.04) 0%, rgba(38, 16, 18, 0.24) 100%);
+      pointer-events: none;
+    }
+
+    .srvhub-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .srvhub-card:hover .srvhub-card-media img {
+      transform: scale(1.05);
+    }
+
+    /* Conteúdo do Card */
+    .srvhub-card-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      padding: 2rem 2.25rem;
+    }
+
+    .srvhub-card h3 {
+      font-size: 1.4rem;
+      line-height: 1.25;
+      color: var(--focus-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .srvhub-card p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--focus-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .srvhub-list {
+      list-style: none;
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.55rem 1.25rem;
+    }
+
+    .srvhub-list li {
+      position: relative;
+      padding-left: 1.1rem;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--focus-text);
+    }
+
+    .srvhub-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.46rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--focus-accent);
+    }
+
+    .srvhub-link {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 0.4rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--focus-wine);
+      text-decoration: none;
+      transition: color 0.2s ease, gap 0.2s ease;
+    }
+
+    .srvhub-link:hover,
+    .srvhub-link:focus-visible {
+      color: var(--focus-accent);
+      gap: 0.65rem;
+      outline: none;
+    }
+
+    /* --- Diferencial Integrado & Setores --- */
+    .srvhub-value-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .srvhub-value-box h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+      line-height: 1.25;
+      color: var(--focus-dark);
+      margin-bottom: 1rem;
+    }
+
+    .srvhub-value-box p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--focus-muted);
+      margin-bottom: 1rem;
+    }
+
+    .srvhub-sectors-box {
+      padding: 2rem;
+      background-color: var(--focus-surface);
+      border: 1px solid var(--focus-border);
+      border-left: 4px solid var(--focus-wine);
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(38, 16, 18, 0.05);
+    }
+
+    .srvhub-sectors-box h3 {
+      font-size: 1.22rem;
+      color: var(--focus-dark);
+      margin-bottom: 1.25rem;
+    }
+
+    .srvhub-sectors-list {
+      list-style: none;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .srvhub-sectors-list li {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .srvhub-sectors-list strong {
+      font-size: 0.98rem;
+      color: var(--focus-dark);
+    }
+
+    .srvhub-sectors-list span {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--focus-muted);
+    }
+
+    /* --- CTA Final --- */
+    .srvhub-cta-section {
+      width: 100%;
+      padding: 0 0 4.5rem;
+      background-color: var(--focus-bg-light);
+    }
+
+    .srvhub-cta-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.75rem;
+      padding: 2.25rem 2.5rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--focus-dark) 0%, var(--focus-maroon) 100%);
+      color: #ffffff;
+    }
+
+    .srvhub-cta-box h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .srvhub-cta-box p {
+      max-width: 660px;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #e6d9da;
+    }
+
+    .srvhub-cta-btn {
+      display: inline-block;
+      padding: 0.95rem 1.85rem;
+      border-radius: 6px;
+      background-color: var(--focus-accent);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .srvhub-cta-btn:hover,
+    .srvhub-cta-btn:focus-visible {
+      background-color: var(--focus-accent-hover);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    /* --- Responsividade --- */
+    @media (max-width: 960px) {
+      .srvhub-card {
+        grid-template-columns: 300px 1fr;
+      }
+
+      .srvhub-card-body {
+        padding: 1.65rem 1.75rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .srvhub-hero {
+        padding: 3.5rem 0 3rem;
+      }
+
+      .srvhub-section {
+        padding: 3rem 0;
+      }
+
+      .srvhub-card {
+        grid-template-columns: 1fr;
+      }
+
+      .srvhub-card-media {
+        height: 230px;
+        min-height: 230px;
+      }
+
+      .srvhub-card-body {
+        padding: 1.5rem;
+      }
+
+      .srvhub-cta-box {
+        padding: 1.75rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .srvhub-cta-btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 <body>
+  <custom-header></custom-header>
 
-    <custom-header></custom-header>
+  <main class="srvhub-main">
+    <!-- HERO AMPLO DE SERVIÇOS -->
+    <section class="srvhub-hero">
+      <div class="srvhub-container">
+        <nav class="srvhub-breadcrumbs" aria-label="Navegação estrutural">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span>Serviços</span>
+        </nav>
+        <span class="srvhub-eyebrow">Portfólio Completo de Engenharia</span>
+        <h1>Soluções Integradas em Infraestrutura Pesada e Construção Civil</h1>
+        <p class="srvhub-hero-lead">
+          Atuamos do planejamento técnico e preparação do terreno até a entrega de obras industriais,
+          viárias, ferroviárias e energéticas de alta complexidade — com equipe própria, maquinário
+          pesado e responsabilidade técnica única em todas as etapas do canteiro.
+        </p>
 
-    <section class="services-banner">
-        <h1>Serviços</h1>
-        <p>Serviços especializados fornecidos pela Focus Infraestrutura.</p>
-    </section>
-
-    <section class="services-page-section">
-        <div class="services-grid">
-            
-            <div class="service-page-card">
-                <div class="service-card-img">
-                    <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=600&q=80" alt="Serviço de Terraplanagem">
-                    <div class="service-card-number">01</div>
-                </div>
-                <div class="service-card-body">
-                    <h2>Terraplanagem</h2>
-                    <p>Realizamos serviços de terraplanagem com eficiência e qualidade, garantindo a base ideal para suas construções.</p>
-                </div>
-            </div>
-
-            <div class="service-page-card">
-                <div class="service-card-img">
-                    <img src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?auto=format&fit=crop&w=600&q=80" alt="Serviço de Pavimentação">
-                    <div class="service-card-number">02</div>
-                </div>
-                <div class="service-card-body">
-                    <h2>Pavimentação</h2>
-                    <p>Oferecemos serviços completos de pavimentação, assegurando durabilidade e segurança para suas vias.</p>
-                </div>
-            </div>
-
-            <div class="service-page-card">
-                <div class="service-card-img">
-                    <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=600&q=80" alt="Serviço de Construção Civil">
-                    <div class="service-card-number">03</div>
-                </div>
-                <div class="service-card-body">
-                    <h2>Construção Civil</h2>
-                    <p>Especialistas em construção civil, realizamos projetos residenciais, comerciais e industriais com excelência.</p>
-                </div>
-            </div>
-
-            <div class="service-page-card">
-                <div class="service-card-img">
-                    <img src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=600&q=80" alt="Outros Tipos de Obras">
-                    <div class="service-card-number">04</div>
-                </div>
-                <div class="service-card-body">
-                    <h2>Demais Obras</h2>
-                    <p>Realizamos diversos tipos de obras com qualidade, eficiência e resultados excepcionais.</p>
-                </div>
-            </div>
-
+        <div class="srvhub-certs" aria-label="Certificações de Qualidade, Meio Ambiente e Segurança">
+          <span class="srvhub-cert-badge">ISO 9001 — Qualidade</span>
+          <span class="srvhub-cert-badge">ISO 14001 — Meio Ambiente</span>
+          <span class="srvhub-cert-badge">ISO 45001 — Saúde e Segurança</span>
+          <span class="srvhub-cert-badge">PBQP-H — Produtividade</span>
         </div>
+
+        <nav class="srvhub-quicknav" aria-label="Navegação por áreas de atuação">
+          <a href="#movimentacao-contencoes">Terraplenagem, Contenções e Drenagem</a>
+          <a href="#fundacoes-estruturas">Fundações e Concreto Armado</a>
+          <a href="#pavimentacao-edificacoes">Pavimentação, Edificações e Proteção</a>
+          <a href="#infraestrutura-setorial">Energia e Ferrovias</a>
+        </nav>
+      </div>
     </section>
 
-    <section class="services-footer-cta-animated">
-    <div class="animated-bg-gradient"></div>
-    <div class="animated-bg-overlay"></div>
-    
-    <div class="cta-narrow-content">
-        <h2>Construção de <span class="cta-highlight-shimmer">Grande Valor</span>.</h2>
-        <p>A Focus Infraestrutura realiza projetos nos mais diversos segmentos da indústria da construção.</p>
-    </div>
-</section>
+    <!-- CATEGORIA 1: TERRAPLENAGEM, CONTENÇÕES E OBRAS SUBTERRÂNEAS -->
+    <section id="movimentacao-contencoes" class="srvhub-section">
+      <div class="srvhub-container">
+        <header class="srvhub-cat-header">
+          <span class="srvhub-cat-tag">01 / Solo, Água e Contenções</span>
+          <h2>Terraplenagem, Drenagem e Obras Geotécnicas</h2>
+          <p>
+            Preparamos a base física do empreendimento com controle topográfico, compactação técnica
+            e sistemas de drenagem e contenção que garantem a estabilidade do terreno em qualquer regime climático.
+          </p>
+        </header>
 
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-column branding-col">
-                <div class="footer-logo"><img src="/assets/images/logo-focus.png" alt="Logo Focus Infraestrutura"></div>
-                <p class="footer-about">Soluções sólidas e inovadoras em engenharia e infraestrutura em todo o território nacional. Projetando e construindo o futuro de grandes negócios.</p>
-                <div class="footer-socials">
-                    <a href="#">FB</a>
-                    <a href="#">IG</a>
-                    <a href="#">LK</a>
-                </div>
+        <div class="srvhub-grid">
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/terraplenagem.webp" alt="Execução de terraplenagem pesada com escavadeiras e rolos compactadores" loading="lazy">
             </div>
-            <div class="footer-column">
-                <h3>Navegação</h3>
-                <ul class="footer-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="quem-somos.html">Quem Somos</a></li>
-                    <li><a href="servicos.html">Serviços</a></li>
-                    <li><a href="index.html#noticias">Notícias</a></li>
-                    <li><a href="index.html#contato">Contato</a></li>
-                </ul>
+            <div class="srvhub-card-body">
+              <h3>Terraplenagem</h3>
+              <p>
+                Movimentação de grandes volumes de solo para implantação de platôs industriais, pátios
+                logísticos, rodovias e empreendimentos de energia, com controle rigoroso de compactação.
+              </p>
+              <ul class="srvhub-list">
+                <li>Corte, aterro e bota-fora controlado</li>
+                <li>Regularização e reforço de subleito</li>
+                <li>Controle de umidade e grau de compactação</li>
+              </ul>
+              <a href="/servicos/terraplenagem/" class="srvhub-link">Explorar Terraplenagem &rarr;</a>
             </div>
-            <div class="footer-column">
-                <h3>Canais de Contato</h3>
-                <ul class="footer-contact-info">
-                    <li><strong>Telefone:</strong> <a href="tel:63992245975">(63) 99224-5975</a></li>
-                    <li><strong>E-mail:</strong> <a href="mailto:contato@focusinfraestrutura.com.br">contato@focusinfraestrutura.com.br</a></li>
-                </ul>
+          </article>
+
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/drenagem.webp" alt="Instalação de rede de drenagem pluvial e galerias de concreto armado" loading="lazy">
             </div>
-            <div class="footer-column">
-                <h3>Onde Estamos</h3>
-                <p class="footer-address">
-                Av. Joaquim Teotônio Segurado, Q. ACSU-SO 10,<br>
-                <br>
-                Shopping da Cidade, Conj. 01, Lote 06, Loja 21<br>
-<br>
-                Palmas - TO | 77.001-004
+            <div class="srvhub-card-body">
+              <h3>Drenagem</h3>
+              <p>
+                Sistemas completos de micro e macrodrenagem para proteger taludes, pavimentos e plantas
+                industriais contra erosões, recalques e alagamentos operacionais.
+              </p>
+              <ul class="srvhub-list">
+                <li>Redes tubulares em concreto armado e PEAD</li>
+                <li>Galerias celulares, bueiros e caixas de passagem</li>
+                <li>Drenagem profunda e bacias de amortecimento</li>
+              </ul>
+              <a href="/servicos/drenagem/" class="srvhub-link">Explorar Drenagem &rarr;</a>
+            </div>
+          </article>
+
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/muro-de-terra-armada.webp" alt="Montagem de muro de terra armada com escamas pré-moldadas de concreto" loading="lazy">
+            </div>
+            <div class="srvhub-card-body">
+              <h3>Muro de Terra Armada</h3>
+              <p>
+                Estruturas de contenção em solo reforçado para vencer grandes desníveis sem perda de
+                área útil, ideais para pátios industriais, rampas e encontros de obras de arte.
+              </p>
+              <ul class="srvhub-list">
+                <li>Montagem de escamas pré-moldadas de concreto</li>
+                <li>Aterro técnico compactado com reforços metálicos/geossintéticos</li>
+                <li>Drenagem interna de tardoz e coroamento</li>
+              </ul>
+              <a href="/servicos/muro-de-terra-armada/" class="srvhub-link">Explorar Muro de Terra Armada &rarr;</a>
+            </div>
+          </article>
+
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/tunnel-liner.webp" alt="Escavação subterrânea e montagem de chapas metálicas em Tunnel Liner" loading="lazy">
+            </div>
+            <div class="srvhub-card-body">
+              <h3>Tunnel Liner</h3>
+              <p>
+                Escavação subterrânea por Método Não Destrutivo (MND) para travessias sob rodovias,
+                ferrovias e pátios em operação contínua, sem cortes no pavimento ou interdições.
+              </p>
+              <ul class="srvhub-list">
+                <li>Avanço controlado em solo ou rocha</li>
+                <li>Montagem anel a anel de chapas corrugadas de aço</li>
+                <li>Injeção de calda de cimento e obras de boca</li>
+              </ul>
+              <a href="/servicos/tunnel-liner/" class="srvhub-link">Explorar Tunnel Liner &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIA 2: FUNDAÇÕES, CONCRETO E ESTRUTURAS PESADAS -->
+    <section id="fundacoes-estruturas" class="srvhub-section srvhub-section-alt">
+      <div class="srvhub-container">
+        <header class="srvhub-cat-header">
+          <span class="srvhub-cat-tag">02 / Engenharia Estrutural</span>
+          <h2>Fundações, Concreto Armado e Obras Industriais</h2>
+          <p>
+            Executamos a infraestrutura estrutural completa de grandes empreendimentos — das estacas
+            e bases de equipamentos de alta carga às armaduras, fôrmas e concretagens contínuas de grande volume.
+          </p>
+        </header>
+
+        <div class="srvhub-grid">
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/fundacoes.webp" alt="Perfuração de fundações em estaca hélice contínua e blocos de coroamento" loading="lazy">
+            </div>
+            <div class="srvhub-card-body">
+              <h3>Fundações</h3>
+              <p>
+                Execução de fundações rasas e profundas dimensionadas conforme laudo SPT para transferir
+                cargas elevadas com segurança, produtividade e rastreabilidade eletrônica.
+              </p>
+              <ul class="srvhub-list">
+                <li>Estaca hélice contínua monitorada e estacas escavadas</li>
+                <li>Blocos de coroamento, sapatas e vigas baldrame</li>
+                <li>Radier estrutural e arrasamento técnico de estacas</li>
+              </ul>
+              <a href="/servicos/fundacoes/" class="srvhub-link">Explorar Fundações &rarr;</a>
+            </div>
+          </article>
+
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/construcao-civil.webp" alt="Execução de estruturas pesadas de concreto armado em obra industrial" loading="lazy">
+            </div>
+            <div class="srvhub-card-body">
+              <h3>Construção Civil</h3>
+              <p>
+                Obras civis pesadas e estruturas de concreto armado para plantas fabris, centros de
+                distribuição, reservatórios e instalações operacionais de alta complexidade.
+              </p>
+              <ul class="srvhub-list">
+                <li>Pilares, vigas, lajes, muros de arrimo e galerias</li>
+                <li>Bases de equipamentos, portarias e bacias de contenção</li>
+                <li>Concretagens bombeadas com controle tecnológico (NBR 6118)</li>
+              </ul>
+              <a href="/servicos/construcao-civil/" class="srvhub-link">Explorar Construção Civil &rarr;</a>
+            </div>
+          </article>
+
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/concretagem-piso-industrial.webp" alt="Concretagem e acabamento mecanizado de piso industrial de alta resistência" loading="lazy">
+            </div>
+            <div class="srvhub-card-body">
+              <h3>Concretagem de Piso Industrial</h3>
+              <p>
+                Execução de pisos de concreto de alta resistência e planicidade para suportar tráfego
+                intenso de empilhadeiras, porta-paletes e carretas em galpões e pátios.
+              </p>
+              <ul class="srvhub-list">
+                <li>Bombeamento contínuo de grandes panos com bomba-lança</li>
+                <li>Acabamento mecanizado com alisadoras (helicóptero)</li>
+                <li>Cura controlada e corte preciso de juntas de retração</li>
+              </ul>
+              <a href="/servicos/concretagem-piso-industrial/" class="srvhub-link">Explorar Piso Industrial &rarr;</a>
+            </div>
+          </article>
+
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/bases-de-tanques.webp" alt="Concretagem contínua de base circular de concreto armado para tanque industrial" loading="lazy">
+            </div>
+            <div class="srvhub-card-body">
+              <h3>Bases de Tanques e Silos</h3>
+              <p>
+                Construção de bases circulares, anéis de concreto armado e fundações pesadas para
+                terminais de combustíveis, indústrias químicas e complexos graneleiros.
+              </p>
+              <ul class="srvhub-list">
+                <li>Malhas duplas radiais e chumbadores de alta precisão</li>
+                <li>Concretagem contínua monolítica sem juntas frias</li>
+                <li>Integração com geomembrana, diques e bacias de contenção</li>
+              </ul>
+              <a href="/servicos/bases-de-tanques/" class="srvhub-link">Explorar Bases de Tanques &rarr;</a>
+            </div>
+          </article>
+
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/armacao.webp" alt="Montagem de armação pesada em aço CA-50 para estruturas de concreto" loading="lazy">
+            </div>
+            <div class="srvhub-card-body">
+              <h3>Armação</h3>
+              <p>
+                Corte, dobra, pré-montagem e amarração de ferragens em aço CA-50 e CA-60 para estruturas
+                industriais de alta densidade de armadura e geometrias complexas.
+              </p>
+              <ul class="srvhub-list">
+                <li>Armaduras para bases circulares, cortinas e fundações</li>
+                <li>Conferência rigorosa de bitolas, traspasses e cobrimento</li>
+                <li>Operação segura com proteção de pontas (NR-18)</li>
+              </ul>
+              <a href="/servicos/armacao/" class="srvhub-link">Explorar Armação &rarr;</a>
+            </div>
+          </article>
+
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/carpintaria.webp" alt="Montagem e travamento de fôrmas estruturais de carpintaria em obra pesada" loading="lazy">
+            </div>
+            <div class="srvhub-card-body">
+              <h3>Carpintaria</h3>
+              <p>
+                Fabricação, montagem e travamento de fôrmas estruturais e escoramentos pesados para
+                garantir prumo, estanqueidade e precisão dimensional em cada concretagem.
+              </p>
+              <ul class="srvhub-list">
+                <li>Fôrmas em compensado plastificado para blocos e pilares</li>
+                <li>Fôrmas para cabeças/alas de bueiros e caixas de drenagem</li>
+                <li>Cimbramentos calculados e desforma técnica programada</li>
+              </ul>
+              <a href="/servicos/carpintaria/" class="srvhub-link">Explorar Carpintaria &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIA 3: PAVIMENTAÇÃO, EDIFICAÇÕES E PROTEÇÃO AMBIENTAL -->
+    <section id="pavimentacao-edificacoes" class="srvhub-section">
+      <div class="srvhub-container">
+        <header class="srvhub-cat-header">
+          <span class="srvhub-cat-tag">03 / Acabamento, Apoio e Proteção</span>
+          <h2>Pavimentação, Edificações e Impermeabilização</h2>
+          <p>
+            Soluções que dão funcionalidade operacional, durabilidade superficial e proteção ambiental
+            aos pátios, vias de acesso, reservatórios e edificações de apoio do empreendimento.
+          </p>
+        </header>
+
+        <div class="srvhub-grid">
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/pavimentacao.webp" alt="Aplicação mecanizada de asfalto CBUQ em pavimentação de pátio e via industrial" loading="lazy">
+            </div>
+            <div class="srvhub-card-body">
+              <h3>Pavimentação</h3>
+              <p>
+                Execução de pavimentos flexíveis em CBUQ e conservação viária para pátios industriais,
+                terminais logísticos, loteamentos e rodovias dentro do padrão DNIT.
+              </p>
+              <ul class="srvhub-list">
+                <li>Base em BGS, imprimação e aplicação mecanizada de CBUQ</li>
+                <li>Pátios dimensionados para tráfego pesado de carretas</li>
+                <li>Fresagem, recapeamento e tapa-buracos com critério técnico</li>
+              </ul>
+              <a href="/servicos/pavimentacao/" class="srvhub-link">Explorar Pavimentação &rarr;</a>
+            </div>
+          </article>
+
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/predios-administrativos.webp" alt="Construção de prédio administrativo e de apoio em alvenaria estrutural de blocos" loading="lazy">
+            </div>
+            <div class="srvhub-card-body">
+              <h3>Prédios Administrativos</h3>
+              <p>
+                Construção racionalizada de escritórios industriais, portarias, salas de O&amp;M e
+                edificações de apoio em alvenaria estrutural de blocos de concreto.
+              </p>
+              <ul class="srvhub-list">
+                <li>Elevação modulada conforme ABNT NBR 16868</li>
+                <li>Instalações prediais embutidas sem quebras de parede</li>
+                <li>Entrega da obra bruta ou completa (turnkey) com entorno</li>
+              </ul>
+              <a href="/servicos/predios-administrativos/" class="srvhub-link">Explorar Prédios Administrativos &rarr;</a>
+            </div>
+          </article>
+
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/impermeabilizacao.webp" alt="Instalação e soldagem de geomembrana PEAD em bacia de contenção industrial" loading="lazy">
+            </div>
+            <div class="srvhub-card-body">
+              <h3>Impermeabilização</h3>
+              <p>
+                Instalação e soldagem de geomembranas PEAD para formar barreiras químicas e hidráulicas
+                de alta durabilidade em bacias de contenção, diques e bases de tanques.
+              </p>
+              <ul class="srvhub-list">
+                <li>Soldagem por termofusão (cunha quente) e extrusão</li>
+                <li>Detalhamento estanque em poços, caixas e tubulações</li>
+                <li>Testes pneumáticos, caixa de vácuo e spark test em 100% das juntas</li>
+              </ul>
+              <a href="/servicos/impermeabilizacao/" class="srvhub-link">Explorar Impermeabilização &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIA 4: INFRAESTRUTURA SETORIAL ESPECIALIZADA -->
+    <section id="infraestrutura-setorial" class="srvhub-section srvhub-section-alt">
+      <div class="srvhub-container">
+        <header class="srvhub-cat-header">
+          <span class="srvhub-cat-tag">04 / Atuação Especializada</span>
+          <h2>Energia, Subestações e Corredores Ferroviários</h2>
+          <p>
+            Frentes dedicadas para setores estratégicos que exigem alta disciplina de segurança,
+            precisão eletromecânica e logística preparada para obras lineares ou em operação.
+          </p>
+        </header>
+
+        <div class="srvhub-grid">
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/fundacoes-subestacoes.webp" alt="Execução de fundações, bases de transformadores e canaletas em subestação de energia" loading="lazy">
+            </div>
+            <div class="srvhub-card-body">
+              <h3>Fundações de Subestações</h3>
+              <p>
+                Obra civil completa para subestações de média e alta tensão, integrando fundações de
+                alta precisão e infraestrutura subterrânea até a brita final do pátio.
+              </p>
+              <ul class="srvhub-list">
+                <li>Bases de transformadores com bacia de contenção e SAO</li>
+                <li>Pedestais de pórticos e equipamentos com gabarito de chumbadores</li>
+                <li>Canaletas de cabos, valas de aterramento e casa de comando</li>
+              </ul>
+              <a href="/servicos/fundacoes-subestacoes/" class="srvhub-link">Explorar Subestações &rarr;</a>
+            </div>
+          </article>
+
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/parques-solares.webp" alt="Obras civis, drenagem revestida e acessos em parque solar fotovoltaico" loading="lazy">
+            </div>
+            <div class="srvhub-card-body">
+              <h3>Parques Solares</h3>
+              <p>
+                Infraestrutura civil e proteção hidráulica para usinas fotovoltaicas em grandes extensões,
+                assegurando a integridade dos trackers e acessos durante toda a vida útil da planta.
+              </p>
+              <ul class="srvhub-list">
+                <li>Canais de drenagem revestidos e bacias de contenção</li>
+                <li>Terraplenagem, acessos internos e valas de cabos</li>
+                <li>Bases de skids, inversores e prédio de O&amp;M</li>
+              </ul>
+              <a href="/servicos/parques-solares/" class="srvhub-link">Explorar Parques Solares &rarr;</a>
+            </div>
+          </article>
+
+          <article class="srvhub-card">
+            <div class="srvhub-card-media">
+              <img src="/assets/images/servicos/integridade-ferrovia.webp" alt="Obra de estabilização de taludes e drenagem na faixa de domínio ferroviária" loading="lazy">
+            </div>
+            <div class="srvhub-card-body">
+              <h3>Integridade de Ferrovia</h3>
+              <p>
+                Obras geotécnicas e hidráulicas ao longo da faixa de domínio para proteger a plataforma
+                ferroviária, com experiência comprovada na Ferrovia Norte-Sul.
+              </p>
+              <ul class="srvhub-list">
+                <li>Estabilização de taludes e recuperação de erosões</li>
+                <li>Drenagem ferroviária, descidas d'água e bueiros</li>
+                <li>Atuação segura em linha viva e estradas de serviço</li>
+              </ul>
+              <a href="/servicos/integridade-ferrovia/" class="srvhub-link">Explorar Integridade Ferroviária &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODELO DE ENTREGA INTEGRADA + SETORES ATENDIDOS -->
+    <section class="srvhub-section">
+      <div class="srvhub-container">
+        <div class="srvhub-value-grid">
+          <div class="srvhub-value-box">
+            <span class="srvhub-cat-tag">Diferencial Operacional</span>
+            <h2>Por que centralizar sua obra com a Focus Infraestrutura?</h2>
+            <p>
+              Obras de grande porte frequentemente sofrem atrasos e aditivos por falta de sincronia entre
+              diferentes empreiteiras — quem terraplena não acompanha a drenagem, quem perfura estacas
+              não libera os blocos no mesmo ritmo da obra civil.
             </p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-        <div class="footer-bottom-container">
-            <p>&copy; 2026 Focus Infraestrutura. Todos os direitos reservados.</p>
-            
-        </div>
-    </div>
-    </footer>
+            <p>
+              Ao reunir frentes próprias de movimentação de solo, geotecnia, fundações, concreto armado,
+              impermeabilização e pavimentação sob gestão certificada, reduzimos interfaces no canteiro,
+              mantemos a rastreabilidade de ensaios em um único databook e entregamos frentes liberadas
+              dentro do cronograma físico-financeiro.
+            </p>
+          </div>
 
+          <div class="srvhub-sectors-box">
+            <h3>Principais Setores Atendidos</h3>
+            <ul class="srvhub-sectors-list">
+              <li>
+                <strong>Energia e Utilities</strong>
+                <span>Parques solares fotovoltaicos, subestações coletoras/elevadoras e linhas de apoio.</span>
+              </li>
+              <li>
+                <strong>Logística, Ferrovias e Rodovias</strong>
+                <span>Corredores ferroviários, terminais multimodais, pátios de manobra e manutenção viária.</span>
+              </li>
+              <li>
+                <strong>Indústria e Terminais de Armazenagem</strong>
+                <span>Fábricas, galpões logísticos, parques de tanques químicos/combustíveis e portos secos.</span>
+              </li>
+              <li>
+                <strong>Agronegócio e Infraestrutura Corporativa</strong>
+                <span>Unidades de beneficiamento, bases de silos, armazéns graneleiros e prédios administrativos.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="srvhub-cta-section">
+      <div class="srvhub-container">
+        <div class="srvhub-cta-box">
+          <div>
+            <h2>Pronto para tirar seu projeto de infraestrutura do papel?</h2>
+            <p>
+              Envie suas pranchas executivas, laudo de sondagem, memorial descritivo ou edital para nossa
+              equipe de engenharia e receba uma proposta técnica completa.
+            </p>
+          </div>
+          <a href="/contato/" class="srvhub-cta-btn">Solicitar Orçamento Técnico</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <custom-footer></custom-footer>
 </body>
 </html>

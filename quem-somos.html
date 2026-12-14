@@ -4,224 +4,685 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quem Somos - Focus Infraestrutura</title>
+    <meta name="description" content="Conheça a Focus Infraestrutura: nossa trajetória, equipe qualificada, missão, visão, valores e certificações ISO 9001, ISO 14001, ISO 45001 e PBQP-H.">
 
     <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/logo.png">
     <link rel="apple-touch-icon" sizes="512x512" href="/assets/images/logo.png">
 
     <link rel="stylesheet" href="/assets/css/header.css">
     <link rel="stylesheet" href="/assets/css/footer.css">
-    
+
+    <script src="/assets/js/header-component.js" defer></script>
+
     <style>
-        /* --- Configurações Globais da Página --- */
-        * {
+        /* --- Variáveis da Identidade Focus Infraestrutura --- */
+        :root {
+            --focus-dark: #261012;
+            --focus-maroon: #4a151b;
+            --focus-wine: #7c1927;
+            --focus-accent: #f44362;
+            --focus-accent-hover: #d62f4e;
+            --focus-bg-light: #f8f5f5;
+            --focus-bg-alt: #f1ebeb;
+            --focus-surface: #ffffff;
+            --focus-border: #e6dcdc;
+            --focus-text: #382c2d;
+            --focus-muted: #685859;
+        }
+
+        /* --- Configurações Globais --- */
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html,
+        body {
+             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            width: 100%;
+            overflow-x: clip;
         }
 
         body {
-            background-color: #f8fafc;
-            color: #334155;
-            padding-top: 80px; /* Evita que o header fixo cubra o topo */
+            
+            background-color: var(--focus-bg-light);
+            color: var(--focus-text);
+            padding-top: 80px; /* Espaço para o header fixo */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
-        /* --- Banner de Introdução --- */
+        .about-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* --- Hero / Banner de Entrada --- */
         .about-banner {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(64, 0, 15, 0.95)), 
-                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80');
+            width: 100%;
+            background:
+                linear-gradient(135deg, rgba(34, 13, 15, 0.93) 0%, rgba(74, 21, 27, 0.86) 100%),
+                url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80');
             background-size: cover;
             background-position: center;
             color: #ffffff;
-            padding: 80px 20px;
-            text-align: center;
+            padding: 4.5rem 0 4rem;
+        }
+
+        .about-breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.88rem;
+            color: #d8c7c9;
+        }
+
+        .about-breadcrumbs a {
+            color: #f497a6;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .about-breadcrumbs a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .about-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin-bottom: 0.85rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #f497a6;
+        }
+
+        .about-eyebrow::before {
+            content: "";
+            display: inline-block;
+            width: 3px;
+            height: 14px;
+            background-color: var(--focus-accent);
+            border-radius: 2px;
         }
 
         .about-banner h1 {
-            font-size: 42px;
+            max-width: 780px;
+            font-size: clamp(2rem, 3.8vw, 2.9rem);
             font-weight: 800;
+            line-height: 1.15;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .about-banner p {
+            max-width: 700px;
+            font-size: 1.08rem;
+            line-height: 1.65;
+            color: #e6d9da;
+        }
+
+        /* --- Cabeçalhos de Seção (Padrão Focus) --- */
+        .section-header {
+            max-width: 760px;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 10px;
+            color: var(--focus-wine);
         }
 
-        .about-banner .breadcrumbs {
-            font-size: 14px;
-            color: #cbd5e1;
+        .section-header h2 {
+            font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+            line-height: 1.2;
+            color: var(--focus-dark);
+            margin-bottom: 0.7rem;
         }
 
-        .about-banner .breadcrumbs a {
-            color: #ff4d6d;
-            text-decoration: none;
-            font-weight: 600;
+        .section-header p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--focus-muted);
         }
 
-        /* --- Seção de Texto Principal --- */
+        /* --- Seção 01: História e Equipe --- */
         .about-story-section {
-            padding: 80px 20px;
-            background-color: #ffffff;
+            width: 100%;
+            padding: 4.5rem 0;
+            background-color: var(--focus-surface);
         }
 
-        .container-narrow {
-            max-width: 850px;
-            margin: 0 auto;
+        .about-story-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.9fr;
+            gap: 2.5rem;
+            align-items: start;
         }
 
-        .about-story-section p {
-            font-size: 18px;
+        .about-story-text p {
+            font-size: 1.05rem;
             line-height: 1.8;
-            color: #475569;
-            margin-bottom: 25px;
-            text-align: justify;
+            color: var(--focus-muted);
+            margin-bottom: 1.4rem;
         }
 
-        /* Destaca o primeiro parágrafo */
-        .about-story-section p:first-of-type {
-            font-size: 21px;
-            color: #0f172a;
-            font-weight: 500;
-            line-height: 1.7;
-            border-left: 4px solid #800020; /* Detalhe em Vermelho Escuro */
-            padding-left: 20px;
+        .about-story-text p:first-of-type {
+            font-size: 1.2rem;
+            color: var(--focus-dark);
+            font-weight: 600;
+            line-height: 1.65;
+            border-left: 4px solid var(--focus-wine);
+            padding-left: 1.25rem;
         }
 
-        /* --- Seção Missão, Visão e Valores (Cards) --- */
+        .about-story-text p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .team-highlight-card {
+            background-color: var(--focus-bg-light);
+            border: 1px solid var(--focus-border);
+            border-top: 4px solid var(--focus-maroon);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 6px 20px rgba(38, 16, 18, 0.05);
+        }
+
+        .team-highlight-card h3 {
+            font-size: 1.3rem;
+            color: var(--focus-dark);
+            margin-bottom: 0.85rem;
+        }
+
+        .team-highlight-card p {
+            font-size: 0.96rem;
+            line-height: 1.65;
+            color: var(--focus-muted);
+            margin-bottom: 1.35rem;
+        }
+
+        .team-pillars {
+            list-style: none;
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .team-pillars li {
+            position: relative;
+            padding-left: 1.25rem;
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: var(--focus-dark);
+            line-height: 1.45;
+        }
+
+        .team-pillars li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.48rem;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--focus-accent);
+        }
+
+        /* --- Seção 02: Missão, Visão e Valores --- */
         .mvv-section {
-            padding: 80px 20px;
-            background-color: #f1f5f9;
-        }
-
-        .container-wide {
-            max-width: 1200px;
-            margin: 0 auto;
+            width: 100%;
+            padding: 4.5rem 0;
+            background-color: var(--focus-bg-alt);
+            border-top: 1px solid var(--focus-border);
+            border-bottom: 1px solid var(--focus-border);
         }
 
         .mvv-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
+            gap: 1.5rem;
         }
 
         .mvv-card {
-            background-color: #ffffff;
-            border-top: 4px solid #800020; /* Topo em Vermelho Escuro */
-            border-radius: 12px;
-            padding: 40px 30px;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: var(--focus-surface);
+            border: 1px solid var(--focus-border);
+            border-top: 4px solid var(--focus-maroon);
+            border-radius: 8px;
+            padding: 2.25rem 1.85rem;
+            box-shadow: 0 4px 16px rgba(38, 16, 18, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            text-align: center;
+            align-items: flex-start;
         }
 
         .mvv-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(128, 0, 32, 0.1);
+            transform: translateY(-4px);
+            border-top-color: var(--focus-accent);
+            box-shadow: 0 12px 26px rgba(38, 16, 18, 0.1);
         }
 
-        /* Ícone decorativo minimalista em SVG */
         .mvv-icon {
-            width: 60px;
-            height: 60px;
-            background-color: rgba(128, 0, 32, 0.08);
-            color: #800020;
-            border-radius: 50%;
+            width: 54px;
+            height: 54px;
+            background-color: rgba(124, 25, 39, 0.1);
+            color: var(--focus-wine);
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 25px;
+            margin-bottom: 1.35rem;
         }
 
         .mvv-icon svg {
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
         }
 
-        .mvv-card h2 {
-            font-size: 24px;
-            color: #0f172a;
-            margin-bottom: 15px;
+        .mvv-card h3 {
+            font-size: 1.3rem;
+            color: var(--focus-dark);
+            margin-bottom: 0.75rem;
             font-weight: 700;
         }
 
         .mvv-card p {
-            font-size: 15px;
-            color: #64748b;
+            font-size: 0.97rem;
+            color: var(--focus-muted);
+            line-height: 1.65;
+        }
+
+        /* --- Seção 03: Certificações de Qualidade --- */
+        .certs-section {
+            width: 100%;
+            padding: 4.5rem 0;
+            background-color: var(--focus-bg-light);
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .cert-card {
+            background-color: var(--focus-surface);
+            border: 1px solid var(--focus-border);
+            border-left: 4px solid var(--focus-wine);
+            border-radius: 8px;
+            padding: 1.75rem 1.5rem;
+            box-shadow: 0 4px 14px rgba(38, 16, 18, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-left-color 0.2s ease;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-4px);
+            border-left-color: var(--focus-accent);
+            box-shadow: 0 12px 24px rgba(38, 16, 18, 0.09);
+        }
+
+        .cert-card-top {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .cert-seal {
+            width: 56px;
+            height: 56px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--focus-maroon);
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .cert-card:hover .cert-seal {
+            color: var(--focus-wine);
+            transform: scale(1.06);
+        }
+
+        .cert-seal svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .cert-code {
+            display: inline-block;
+            padding: 0.3rem 0.7rem;
+            border-radius: 5px;
+            background-color: rgba(124, 25, 39, 0.1);
+            color: var(--focus-wine);
+            font-size: 0.88rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        .cert-card h3 {
+            font-size: 1.1rem;
+            color: var(--focus-dark);
+            line-height: 1.3;
+        }
+
+        .cert-card p {
+            font-size: 0.93rem;
+            line-height: 1.55;
+            color: var(--focus-muted);
+        }
+
+        /* --- Faixa CTA Final --- */
+        .about-cta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            padding: 2.25rem 2.5rem;
+            background: linear-gradient(135deg, var(--focus-dark) 0%, var(--focus-maroon) 100%);
+            border-radius: 10px;
+            color: #ffffff;
+        }
+
+        .about-cta-info {
+            max-width: 650px;
+        }
+
+        .about-cta-info h3 {
+            font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+            color: #ffffff;
+            margin-bottom: 0.45rem;
+        }
+
+        .about-cta-info p {
+            font-size: 0.98rem;
             line-height: 1.6;
+            color: #e6d9da;
+        }
+
+        .about-cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        .btn-focus-primary,
+        .btn-focus-outline {
+            display: inline-block;
+            padding: 0.9rem 1.65rem;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-focus-primary {
+            background-color: var(--focus-accent);
+            color: #ffffff;
+            border: 1px solid var(--focus-accent);
+        }
+
+        .btn-focus-primary:hover,
+        .btn-focus-primary:focus-visible {
+            background-color: var(--focus-accent-hover);
+            border-color: var(--focus-accent-hover);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .btn-focus-outline {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-focus-outline:hover,
+        .btn-focus-outline:focus-visible {
+            background-color: #ffffff;
+            color: var(--focus-dark);
+            transform: translateY(-2px);
+            outline: none;
         }
 
         /* --- Responsividade --- */
         @media (max-width: 968px) {
+            .about-story-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
             .mvv-grid {
-                grid-template-columns: 1fr; /* Empilha em uma coluna no mobile */
-                gap: 25px;
+                grid-template-columns: 1fr;
             }
-            .about-banner h1 {
-                font-size: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .about-banner {
+                padding: 3.5rem 0 3rem;
             }
-            .about-story-section p {
-                font-size: 16px;
+
+            .about-story-section,
+            .mvv-section,
+            .certs-section {
+                padding: 3.25rem 0;
             }
-            .about-story-section p:first-of-type {
-                font-size: 18px;
+
+            .about-cta-bar {
+                padding: 1.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-cta-actions {
+                width: 100%;
+            }
+
+            .btn-focus-primary,
+            .btn-focus-outline {
+                width: 100%;
+                text-align: center;
             }
         }
     </style>
-    <script src="/assets/js/header-component.js" defer></script>
 </head>
 <body>
 
     <custom-header></custom-header>
 
     <section class="about-banner">
-        <h1>Quem Somos</h1>
-        <div class="breadcrumbs">
-            <a href="index.html">Home</a> &nbsp;/&nbsp; Quem Somos
+        <div class="about-wrapper">
+            <nav class="about-breadcrumbs" aria-label="Navegação estrutural">
+                <a href="/">Home</a>
+                <span>/</span>
+                <span>Quem Somos</span>
+            </nav>
+            <span class="about-eyebrow">Institucional</span>
+            <h1>Quem Somos</h1>
+            <p>
+                Engenharia aplicada, equipe qualificada e gestão certificada para executar obras de
+                infraestrutura pesada e construção civil do planejamento à entrega final.
+            </p>
         </div>
     </section>
 
-    <section class="about-story-section">
-        <div class="container-narrow">
-            <p>Com anos de experiência no mercado, temos orgulho em oferecer um serviço de qualidade, desde o planejamento até a entrega final do seu projeto.</p>
-            
-            <p>Nossa equipe de profissionais altamente qualificados trabalha com eficiência e comprometimento para garantir que cada projeto seja único e atenda às necessidades individuais de nossos clientes. Nosso objetivo é superar as expectativas e entregar resultados excepcionais.</p>
-            
-            <p>Em nossa empresa, valorizamos muito a transparência e a comunicação aberta com nossos clientes. É por isso que nos esforçamos para manter você informado sobre cada etapa do processo de construção e garantir que suas necessidades sejam atendidas. Nosso objetivo é superar suas expectativas e garantir que você fique satisfeito com o resultado final.</p>
-        </div>
-    </section>
+    <main>
+        <section class="about-story-section">
+            <div class="about-wrapper">
+                <header class="section-header">
+                    <span class="section-tag">01 / Nossa Trajetória</span>
+                    <h2>Compromisso Técnico do Planejamento à Entrega</h2>
+                </header>
 
-    <section class="mvv-section">
-        <div class="container-wide">
-            <div class="mvv-grid">
-                
-                <div class="mvv-card">
-                    <div class="mvv-icon">
-                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                <div class="about-story-grid">
+                    <div class="about-story-text">
+                        <p>Com anos de experiência no mercado, temos orgulho em oferecer um serviço de qualidade, desde o planejamento até a entrega final do seu projeto.</p>
+
+                        <p>Nossa equipe de profissionais altamente qualificados trabalha com eficiência e comprometimento para garantir que cada projeto seja único e atenda às necessidades individuais de nossos clientes. Nosso objetivo é superar as expectativas e entregar resultados excepcionais.</p>
+
+                        <p>Em nossa empresa, valorizamos muito a transparência e a comunicação aberta com nossos clientes. É por isso que nos esforçamos para manter você informado sobre cada etapa do processo de construção e garantir que suas necessidades sejam atendidas. Nosso objetivo é superar suas expectativas e garantir que você fique satisfeito com o resultado final.</p>
                     </div>
-                    <h2>Nossa missão</h2>
-                    <p>Gerar valor para nossos clientes externos e internos, através da nossa dedicação e dos produtos que entregamos com honestidade e compromisso.</p>
-                </div>
 
-                <div class="mvv-card">
-                    <div class="mvv-icon">
-                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                    </div>
-                    <h2>Nossa visão</h2>
-                    <p>Desenvolver de forma sólida e se posicionar como referência e confiança na indústria da construção civil e infraestrutura.</p>
+                    <aside class="team-highlight-card">
+                        <span class="section-tag">Nossa Equipe</span>
+                        <h3>Engenharia e Execução Integrada</h3>
+                        <p>
+                            Contamos com profissionais qualificados que atuam com eficiência e dedicação,
+                            entregando projetos alinhados às necessidades de cada cliente em todo o território nacional.
+                        </p>
+                        <ul class="team-pillars">
+                            <li>Frentes integradas de terraplenagem, fundações, drenagem e obras civis</li>
+                            <li>Controle rigoroso de prazos, segurança e conformidade normativa</li>
+                            <li>Comunicação transparente e acompanhamento técnico em todas as etapas</li>
+                        </ul>
+                    </aside>
                 </div>
-
-                <div class="mvv-card">
-                    <div class="mvv-icon">
-                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
-                    </div>
-                    <h2>Nossos valores</h2>
-                    <p>Agir com segurança e respeito com todos os colaboradores e clientes, primar pela qualidade total com nossas entregas e respeitar o meio ambiente e a vida.</p>
-                </div>
-
             </div>
-        </div>
-    </section>
+        </section>
+
+        <section class="mvv-section">
+            <div class="about-wrapper">
+                <header class="section-header">
+                    <span class="section-tag">02 / Cultura e Propósito</span>
+                    <h2>Missão, Visão e Valores</h2>
+                    <p>Os princípios que orientam cada decisão técnica, cada frente de obra e o relacionamento com clientes e colaboradores.</p>
+                </header>
+
+                <div class="mvv-grid">
+                    <article class="mvv-card">
+                        <div class="mvv-icon" aria-hidden="true">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        </div>
+                        <h3>Nossa Missão</h3>
+                        <p>Gerar valor para nossos clientes externos e internos, através da nossa dedicação e dos produtos que entregamos com honestidade e compromisso.</p>
+                    </article>
+
+                    <article class="mvv-card">
+                        <div class="mvv-icon" aria-hidden="true">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <h3>Nossa Visão</h3>
+                        <p>Desenvolver de forma sólida, posicionando-se como referência e confiança na indústria da construção civil e infraestrutura.</p>
+                    </article>
+
+                    <article class="mvv-card">
+                        <div class="mvv-icon" aria-hidden="true">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                        </div>
+                        <h3>Nossos Valores</h3>
+                        <p>Agir com segurança e respeito com todos os colaboradores e clientes, primar pela qualidade total com nossas entregas e respeitar o meio ambiente e a vida.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="certs-section">
+            <div class="about-wrapper">
+                <header class="section-header">
+                    <span class="section-tag">03 / Gestão e Conformidade</span>
+                    <h2>Certificações de Qualidade</h2>
+                    <p>Processos auditados que comprovam nosso padrão de excelência em qualidade construtiva, sustentabilidade ambiental e segurança ocupacional.</p>
+                </header>
+
+                <div class="certs-grid">
+                    <!-- ISO 9001 -->
+                    <article class="cert-card">
+                        <div class="cert-card-top">
+                            <div class="cert-seal" aria-hidden="true">
+                                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" opacity="0.45"/>
+                                    <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="32" cy="27" r="10" stroke="currentColor" stroke-width="2.4"/>
+                                    <path d="M27.5 27L30.5 30L36.5 24" stroke="#f44362" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M26 35.5L23.5 47L32 43L40.5 47L38 35.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="cert-code">ISO 9001</span>
+                        </div>
+                        <h3>Sistema de Gestão da Qualidade</h3>
+                        <p>Padronização operacional, controle tecnológico em campo e melhoria contínua em todas as entregas.</p>
+                    </article>
+
+                    <!-- ISO 14001 -->
+                    <article class="cert-card">
+                        <div class="cert-card-top">
+                            <div class="cert-seal" aria-hidden="true">
+                                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" opacity="0.45"/>
+                                    <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M44 20C32 20 22 26 22 39C22 41 22.4 42.6 23 44C24.4 44.6 26 45 28 45C40 45 45 35 44 20Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                                    <path d="M21 45C25.5 39 31.5 33 39 27" stroke="#f44362" stroke-width="2.4" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="cert-code">ISO 14001</span>
+                        </div>
+                        <h3>Sistema de Gestão Ambiental</h3>
+                        <p>Execução responsável de obras com gestão de resíduos, proteção ambiental e conformidade legal.</p>
+                    </article>
+
+                    <!-- ISO 45001 -->
+                    <article class="cert-card">
+                        <div class="cert-card-top">
+                            <div class="cert-seal" aria-hidden="true">
+                                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" opacity="0.45"/>
+                                    <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M32 18L44 23V32.5C44 40 38.8 45.8 32 48C25.2 45.8 20 40 20 32.5V23L32 18Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                                    <path d="M32 26V38M26 32H38" stroke="#f44362" stroke-width="2.8" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="cert-code">ISO 45001</span>
+                        </div>
+                        <h3>Saúde e Segurança Ocupacional</h3>
+                        <p>Prevenção ativa de riscos no canteiro, proteção integral às equipes e disciplina normativa.</p>
+                    </article>
+
+                    <!-- PBQP-H -->
+                    <article class="cert-card">
+                        <div class="cert-card-top">
+                            <div class="cert-seal" aria-hidden="true">
+                                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" opacity="0.45"/>
+                                    <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M21 44V26L32 19L43 26V44" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M18 44H46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                                    <rect x="28" y="34" width="8" height="10" stroke="currentColor" stroke-width="2.2"/>
+                                    <path d="M28 28H36" stroke="#f44362" stroke-width="2.6" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="cert-code">PBQP-H</span>
+                        </div>
+                        <h3>Qualidade e Produtividade do Habitat</h3>
+                        <p>Compromisso com a qualificação técnica, rastreabilidade de insumos e alta produtividade na construção civil.</p>
+                    </article>
+                </div>
+        </section>
+    </main>
 
     <footer class="footer">
         <div class="footer-container">
@@ -237,11 +698,11 @@
             <div class="footer-column">
                 <h3>Navegação</h3>
                 <ul class="footer-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="quem-somos.html">Quem Somos</a></li>
-                    <li><a href="index.html#servicos">Serviços</a></li>
-                    <li><a href="index.html#noticias">Notícias</a></li>
-                    <li><a href="index.html#contato">Contato</a></li>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/quem-somos/">Quem Somos</a></li>
+                    <li><a href="/servicos/">Serviços</a></li>
+                    <li><a href="/noticias/">Notícias</a></li>
+                    <li><a href="/contato/">Contato</a></li>
                 </ul>
             </div>
             <div class="footer-column">
@@ -254,20 +715,17 @@
             <div class="footer-column">
                 <h3>Onde Estamos</h3>
                 <p class="footer-address">
-                Av. Joaquim Teotônio Segurado, Q. ACSU-SO 10,<br>
-                <br>
-                Shopping da Cidade, Conj. 01, Lote 06, Loja 21<br>
-<br>
-                Palmas - TO | 77.001-004
-            </p>
+                    Av. Joaquim Teotônio Segurado, Q. ACSU-SO 10,<br>
+                    Shopping da Cidade, Conj. 01, Lote 06, Loja 21<br>
+                    Palmas - TO | 77.001-004
+                </p>
             </div>
         </div>
         <div class="footer-bottom">
-        <div class="footer-bottom-container">
-            <p>&copy; 2026 Focus Infraestrutura. Todos os direitos reservados.</p>
-            
+            <div class="footer-bottom-container">
+                <p>&copy; 2026 Focus Infraestrutura. Todos os direitos reservados.</p>
+            </div>
         </div>
-    </div>
     </footer>
 
 </body>

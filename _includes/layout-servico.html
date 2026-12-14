@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} | Focus Infraestrutura</title>
+  <meta name="description" content="{{ description }}">
+
+  <!-- CSS Base, Header, Footer e Serviços -->
+  <link rel="stylesheet" href="/assets/css/root.css">
+  <link rel="stylesheet" href="/assets/css/header.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
+  <link rel="stylesheet" href="/assets/css/servicos.css">
+</head>
+<body>
+
+  <!-- Header Component -->
+  <custom-header></custom-header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="srv-hero" style="background-image: url('{{ heroImage }}');">
+      <div class="srv-container">
+        <div class="srv-hero__content">
+          <nav aria-label="Breadcrumb">
+            <ol class="srv-breadcrumb">
+              <li><a href="/">Início</a></li>
+              <li>/</li>
+              <li><a href="/servicos/">Serviços</a></li>
+              <li>/</li>
+              <li aria-current="page">{{ shortTitle | default: title }}</li>
+            </ol>
+          </nav>
+
+          <h1>{{ title }}</h1>
+          <p class="srv-hero__subtitle">{{ subtitle }}</p>
+
+          <div class="srv-hero__actions">
+            <a href="{{ ctaLink | default: '/contato/' }}" class="srv-btn srv-btn--primary">
+              Solicitar Orçamento Técnico
+            </a>
+            <a href="#escopo" class="srv-btn srv-btn--outline">
+              Ver Escopo dos Serviços
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ESCOPO TÉCNICO -->
+    {% if escopo %}
+    <section id="escopo" class="srv-section srv-section--light">
+      <div class="srv-container">
+        <div class="srv-section__header">
+          <span class="srv-section__eyebrow">Escopo de Atuação</span>
+          <h2>{{ escopoTitle | default: "O Que Executamos" }}</h2>
+          {% if escopoIntro %}<p>{{ escopoIntro }}</p>{% endif %}
+        </div>
+
+        <div class="srv-grid">
+          {% for item in escopo %}
+          <article class="srv-card">
+            <h3>{{ item.titulo }}</h3>
+            <p>{{ item.descricao }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- 3. CONTEÚDO TÉCNICO (MARKDOWN) -->
+    <section class="srv-section">
+      <div class="srv-container">
+        <div class="srv-prose">
+          {{ content }}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DIFERENCIAIS -->
+    {% if diferenciais %}
+    <section class="srv-section srv-section--light">
+      <div class="srv-container">
+        <div class="srv-section__header">
+          <span class="srv-section__eyebrow">Padrão Focus Infraestrutura</span>
+          <h2>Diferenciais Técnicos em Campo</h2>
+        </div>
+
+        <div class="srv-highlights">
+          {% for dif in diferenciais %}
+          <div class="srv-highlight-item">
+            <strong>{{ dif.titulo }}</strong>
+            <span>{{ dif.descricao }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- 5. FAQ -->
+    {% if faq %}
+    <section class="srv-section">
+      <div class="srv-container">
+        <div class="srv-section__header">
+          <span class="srv-section__eyebrow">Dúvidas Frequentes</span>
+          <h2>Perguntas sobre {{ shortTitle | default: title }}</h2>
+        </div>
+
+        <div class="srv-faq">
+          {% for item in faq %}
+          <details>
+            <summary>{{ item.pergunta }}</summary>
+            <p>{{ item.resposta }}</p>
+          </details>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- 6. CTA FINAL -->
+    <section class="srv-section srv-section--light">
+      <div class="srv-container">
+        <div class="srv-cta">
+          <h2>{{ ctaFinalTitle | default: "Pronto para iniciar sua obra com precisão técnica?" }}</h2>
+          <p>{{ ctaFinalText | default: "Envie seu levantamento topográfico, projeto ou edital para receber uma proposta técnica detalhada da nossa equipe de engenharia." }}</p>
+          <a href="{{ ctaLink | default: '/contato/' }}" class="srv-btn srv-btn--primary">
+            Falar com a Engenharia
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Component -->
+  <custom-footer></custom-footer>
+
+  <!-- Scripts dos Componentes -->
+  <script src="/assets/js/header-component.js" defer></script>
+  <script src="/assets/js/footer-component.js" defer></script>
+</body>
+</html>
