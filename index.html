@@ -43,7 +43,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(52, 2, 2, 0.73); 
+    background: rgba(91, 0, 0, 0.718); 
     z-index: 1;
 }
 
@@ -1061,18 +1061,32 @@
     }
 }
 /* ==========================================================================
-   SEÇÃO DE SERVIÇOS — HOME
+   SEÇÃO DE SERVIÇOS — BANNER COM OVERLAY LARANJA-AVERMELHADO (HOME)
    ========================================================================== */
 
-.home-srv-section,
-.home-srv-section * {
+.home-srv-banner,
+.home-srv-banner * {
   box-sizing: border-box;
 }
 
-.home-srv-section {
+.home-srv-banner {
+  position: relative;
   width: 100%;
-  padding: 4.5rem 0;
-  background-color: #f5f7fa;
+  padding: 5.25rem 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
+  /* Troque a URL abaixo por uma foto real de obra em /assets/images/ */
+  background-image:
+    linear-gradient(
+      125deg,
+      rgba(92, 18, 16, 0.92) 0%,
+      rgba(176, 44, 24, 0.86) 52%,
+      rgba(224, 84, 34, 0.82) 100%
+    ),
+    url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .home-srv-container {
@@ -1080,109 +1094,153 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.25rem;
-}
-
-.home-srv-header {
-  max-width: 720px;
-  margin: 0 auto 3rem;
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 3rem;
+  align-items: center;
 }
 
 .home-srv-eyebrow {
-  display: inline-block;
-  margin-bottom: 0.6rem;
-  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent-color, #9b1d34);
+  color: #ffd5c2;
 }
 
-.home-srv-header h2 {
-  margin: 0 0 0.85rem;
-  font-size: clamp(1.65rem, 3vw, 2.3rem);
-  line-height: 1.2;
-  color: var(--primary-color, #460d0d);
-  overflow-wrap: break-word;
+.home-srv-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  background-color: #ffffff;
+  border-radius: 2px;
 }
 
-.home-srv-header p {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #684a4a;
+.home-srv-intro h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+  font-weight: 800;
+  line-height: 1.16;
+  color: #ffffff;
 }
 
-.home-srv-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
-  gap: 1.25rem;
+.home-srv-intro p {
+  margin: 0 0 2rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #fceae3;
+  max-width: 540px;
 }
 
-.home-srv-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 1.5rem;
-  background: #ffffff;
-  border: 1px solid #f0e2e2;
-  border-top: 3px solid var(--primary-color, #460d0d);
-  border-radius: 8px;
+.home-srv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background-color: #ffffff;
+  color: #4a151b;
+  font-size: 0.94rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  color: inherit;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgba(38, 16, 18, 0.22);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.home-srv-card:hover,
-.home-srv-card:focus-visible {
-  transform: translateY(-4px);
-  border-top-color: var(--accent-color, #9b1d34);
-  box-shadow: 0 10px 24px rgba(70, 13, 13, 0.1);
+.home-srv-btn:hover,
+.home-srv-btn:focus-visible {
+  background-color: #261012;
+  color: #ffffff;
+  transform: translateY(-2px);
   outline: none;
 }
 
-.home-srv-card h3 {
-  margin: 0 0 0.6rem;
-  font-size: 1.12rem;
-  line-height: 1.3;
-  color: var(--primary-color, #460d0d);
-  overflow-wrap: break-word;
+/* Painel translúcido com a lista dos serviços prestados */
+.home-srv-panel {
+  padding: 2rem;
+  background-color: rgba(38, 16, 18, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
-.home-srv-card p {
-  margin: 0 0 1.25rem;
-  font-size: 0.94rem;
-  line-height: 1.55;
-  color: #684a4a;
-  flex-grow: 1;
-}
-
-.home-srv-link {
-  font-size: 0.9rem;
+.home-srv-panel-title {
+  display: block;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.82rem;
   font-weight: 700;
-  color: var(--accent-color, #9b1d34);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #ffd5c2;
 }
 
-.home-srv-footer {
-  margin-top: 2.75rem;
-  text-align: center;
+.home-srv-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
-.home-srv-cta {
-  display: inline-block;
-  padding: 0.95rem 2rem;
-  background-color: var(--accent-color, #9b1d34);
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: none;
+.home-srv-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 6px;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.3;
 }
 
-.home-srv-cta:hover,
-.home-srv-cta:focus-visible {
-  background-color: var(--primary-color, #460d0d);
-  transform: translateY(-2px);
+.home-srv-tags li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ff9c70;
+  flex-shrink: 0;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 960px) {
+  .home-srv-container {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .home-srv-intro p {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-srv-banner {
+    padding: 3.75rem 0;
+  }
+
+  .home-srv-panel {
+    padding: 1.35rem;
+  }
+
+  .home-srv-btn {
+    width: 100%;
+  }
 }
     </style>
 
@@ -1423,118 +1481,39 @@
     </div>
 </section>
 
-<!-- SEÇÃO DE SERVIÇOS -->
-<section id="servicos" class="home-srv-section" aria-labelledby="home-srv-title">
+<!-- SEÇÃO DE SERVIÇOS (BANNER COM OVERLAY) -->
+<section id="servicos" class="home-srv-banner" aria-labelledby="home-srv-title">
   <div class="home-srv-container">
-    <header class="home-srv-header">
+    <div class="home-srv-intro">
       <span class="home-srv-eyebrow">Nossas Especialidades</span>
       <h2 id="home-srv-title">Soluções Completas em Engenharia e Infraestrutura Pesada</h2>
       <p>
-        Atuação integrada do planejamento à entrega final, com gestão certificada
-        ISO 9001, ISO 14001, ISO 45001 e PBQP-H.
+        Atuação integrada do preparo do terreno à entrega final da obra, com equipe própria,
+        frota pesada e gestão certificada ISO 9001, ISO 14001, ISO 45001 e PBQP-H.
       </p>
-    </header>
-
-    <div class="home-srv-grid">
-      <a href="/servicos/terraplenagem/" class="home-srv-card">
-        <h3>Terraplenagem</h3>
-        <p>Corte, aterro, compactação controlada, regularização de platôs e preparação de subleitos.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
-
-      <a href="/servicos/pavimentacao/" class="home-srv-card">
-        <h3>Pavimentação</h3>
-        <p>Asfalto em CBUQ para pátios industriais, terminais, rodovias, recapeamento e tapa-buracos.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
-
-      <a href="/servicos/construcao-civil/" class="home-srv-card">
-        <h3>Construção Civil</h3>
-        <p>Estruturas de concreto armado, galpões, obras industriais pesadas e concretagens de grande porte.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
-
-      <a href="/servicos/fundacoes/" class="home-srv-card">
-        <h3>Fundações</h3>
-        <p>Estaca hélice contínua monitorada, estacas escavadas, blocos de coroamento, sapatas e radier.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
-
-      <a href="/servicos/fundacoes-subestacoes/" class="home-srv-card">
-        <h3>Fundações de Subestações</h3>
-        <p>Bases de transformadores com bacia de óleo, fundações de pórticos, canaletas e pátios de energia.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
-
-      <a href="/servicos/concretagem-piso-industrial/" class="home-srv-card">
-        <h3>Piso Industrial</h3>
-        <p>Concretagem bombeada de alta resistência, nivelamento preciso, acabamento mecanizado e juntas.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
-
-      <a href="/servicos/bases-de-tanques/" class="home-srv-card">
-        <h3>Bases de Tanques e Silos</h3>
-        <p>Placas circulares, anéis de concreto armado, concretagem contínua e proteção ambiental para terminais.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
-
-      <a href="/servicos/drenagem/" class="home-srv-card">
-        <h3>Drenagem</h3>
-        <p>Micro e macrodrenagem, redes tubulares em concreto e PEAD, galerias, bueiros e drenagem profunda.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
-
-      <a href="/servicos/armacao/" class="home-srv-card">
-        <h3>Armação</h3>
-        <p>Corte, dobra e montagem de armaduras pesadas em aço CA-50 e CA-60 para estruturas industriais.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
-
-      <a href="/servicos/carpintaria/" class="home-srv-card">
-        <h3>Carpintaria</h3>
-        <p>Fôrmas estruturais em compensado plastificado, escoramentos e travamentos para blocos e drenagem.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
-
-      <a href="/servicos/impermeabilizacao/" class="home-srv-card">
-        <h3>Impermeabilização</h3>
-        <p>Instalação de geomembrana PEAD com termofusão, extrusão e testes de estanqueidade em 100% das soldas.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
-
-      <a href="/servicos/muro-de-terra-armada/" class="home-srv-card">
-        <h3>Muro de Terra Armada</h3>
-        <p>Contenções em solo reforçado com escamas pré-moldadas, aterro controlado e drenagem interna.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
-
-      <a href="/servicos/tunnel-liner/" class="home-srv-card">
-        <h3>Tunnel Liner</h3>
-        <p>Travessias subterrâneas por método não destrutivo sob rodovias, ferrovias e plantas em operação.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
-
-      <a href="/servicos/integridade-ferrovia/" class="home-srv-card">
-        <h3>Integridade de Ferrovia</h3>
-        <p>Estabilização de taludes, combate a erosões, drenagem e obras na faixa de domínio ferroviária.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
-
-      <a href="/servicos/parques-solares/" class="home-srv-card">
-        <h3>Parques Solares</h3>
-        <p>Obras civis, canais de drenagem revestidos, bacias de contenção e acessos para usinas fotovoltaicas.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
-
-      <a href="/servicos/predios-administrativos/" class="home-srv-card">
-        <h3>Prédios Administrativos</h3>
-        <p>Edificações de apoio, escritórios, portarias e salas de O&amp;M em alvenaria estrutural de blocos.</p>
-        <span class="home-srv-link">Ver serviço &rarr;</span>
-      </a>
+      <a href="/servicos/" class="home-srv-btn">Conhecer Todos os Serviços &rarr;</a>
     </div>
 
-    <div class="home-srv-footer">
-      <a href="/contato/" class="home-srv-cta">Solicitar Orçamento Técnico</a>
+    <div class="home-srv-panel">
+      <span class="home-srv-panel-title">Frentes de Atuação</span>
+      <ul class="home-srv-tags">
+        <li>Terraplenagem</li>
+        <li>Pavimentação</li>
+        <li>Construção Civil</li>
+        <li>Fundações</li>
+        <li>Fundações de Subestações</li>
+        <li>Piso Industrial</li>
+        <li>Bases de Tanques e Silos</li>
+        <li>Drenagem</li>
+        <li>Armação</li>
+        <li>Carpintaria</li>
+        <li>Impermeabilização</li>
+        <li>Muro de Terra Armada</li>
+        <li>Tunnel Liner</li>
+        <li>Integridade de Ferrovia</li>
+        <li>Parques Solares</li>
+        <li>Prédios Administrativos</li>
+      </ul>
     </div>
   </div>
 </section>
